@@ -8,6 +8,7 @@ import {
   hostOf,
   pluralMatches,
 } from "./format.js";
+import { groupAdminMatches } from "./admin.js";
 import {
   applyFilter,
   dateKey,
@@ -21,6 +22,11 @@ import {
 } from "./schedule.js";
 import { initials, matchSides, sideMeta, teamById, teamBySheetName, TEAMS } from "./teams.js";
 
+function asset(path) {
+  const base = import.meta.env?.BASE_URL || "/";
+  return `${base}${path}`;
+}
+
 function icon(name, filled = false) {
   const paths = {
     home: '<path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1z"/>',
@@ -29,6 +35,7 @@ function icon(name, filled = false) {
     more: '<circle cx="6" cy="12" r="1.35"/><circle cx="12" cy="12" r="1.35"/><circle cx="18" cy="12" r="1.35"/>',
     back: '<path d="M14.5 5 8 12l6.5 7"/>',
     star: '<path d="m12 3.7 2.15 4.65 5.1.48-3.85 3.35 1.15 5.02L12 14.8l-4.55 2.4 1.15-5.02L4.75 8.83l5.1-.48z"/>',
+    live: '<circle cx="12" cy="12" r="2.2"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6"/><path d="M15.8 8.2a5.4 5.4 0 0 1 0 7.6"/>',
   };
   const paint = filled
     ? 'fill="currentColor" stroke="none"'
@@ -42,7 +49,7 @@ function crestHtml(side, size) {
   if (!side.file) {
     return `<span class="crest crest-fallback" data-size="${size}" style="${style}" aria-hidden="true">${esc(letters)}</span>`;
   }
-  const src = `${import.meta.env.BASE_URL}crests/${side.file}`;
+  const src = asset(`crests/${side.file}`);
   return `<span class="crest" data-size="${size}" style="${style}" data-fallback="${esc(letters)}"><img src="${esc(src)}" alt=""></span>`;
 }
 
@@ -350,7 +357,7 @@ function renderMatch(state, manifest, now) {
 }
 
 function renderMore() {
-  const avatar = `${import.meta.env.BASE_URL}avatar.jpg`;
+  const avatar = asset("avatar.jpg");
   return `<img class="about-avatar" src="${esc(avatar)}" alt="Аватар канала Avari FC">
     <h2 class="view-title center">О канале</h2>
     <p class="lede">Avari FC — болельщицкий канал. Следим за «Арсеналом», «Барселоной», «Реалом», «Галатасараем», «Ростовом», «ПСЖ» и сборными Испании и Франции.</p>
@@ -371,20 +378,68 @@ function renderMore() {
     </div>`;
 }
 
+function moscowClock(ms) {
+  const shifted = new Date(ms + 3 * 60 * 60 * 1000);
+  const hours = String(shifted.getUTCHours()).padStart(2, "0");
+  const minutes = String(shifted.getUTCMinutes()).padStart(2, "0");
+  return `${hours}:${minutes} МСК`;
+}
+
+function renderLive(state, manifest, now) {
+  const admin = state.admin ?? { mode: "loading" };
+  if (admin.mode === "loading") return '<p class="empty">Читаем список матчей…</p>';
+  if (admin.mode !== "ready") {
+    return `<div class="empty"><h2 class="view-title">Эфир</h2><p>${esc(admin.text || "")}</p></div>`;
+  }
+  const groups = groupAdminMatches(admin.matches, now);
+  if (groups.length === 0) {
+    return '<h2 class="view-title">Эфир</h2><p class="empty">В этом уведомлении нет матчей.</p>';
+  }
+  const blocks = groups
+    .map((group) => {
+      const rows = group.matches
+        .map((match) => {
+          const home = sideMeta(match.home, manifest);
+          const away = sideMeta(match.away, manifest);
+          const note = match.locked ? " · выбор закрыт" : "";
+          return `<article class="card live-row">
+            <div class="live-copy">
+              <p class="when">${esc(moscowClock(match.kickoff))}</p>
+              <p class="live-sides">${crestHtml(home, "sm")}<span>${esc(match.home)} — ${esc(match.away)}</span>${crestHtml(away, "sm")}</p>
+              <p class="tournament">${esc(match.comp)}${esc(note)}</p>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="${match.live ? "true" : "false"}" aria-disabled="${match.locked ? "true" : "false"}" data-action="live" data-id="${esc(match.id)}" aria-label="${esc(`Эфир: ${match.home} — ${match.away}`)}"></button>
+          </article>`;
+        })
+        .join("");
+      return `<h2 class="section-title">${esc(formatMatchDate(group.date))}</h2>${rows}`;
+    })
+    .join("");
+  const error = admin.error ? `<p class="hint">${esc(admin.error)}</p>` : "";
+  return `<h2 class="view-title">Эфир</h2>
+    <p class="lede">Отметьте матчи, по которым в канале будет live. За пять минут до начала переключатель закрывается.</p>
+    ${blocks}
+    ${error}
+    <button class="btn btn-primary wide gap" type="button" data-action="live-save">Сохранить</button>`;
+}
+
 function shell(state, content) {
-  const avatar = `${import.meta.env.BASE_URL}avatar.jpg`;
+  const avatar = asset("avatar.jpg");
   const tabs = [
     ["home", "Главная", "home"],
     ["calendar", "Календарь", "calendar"],
     ["teams", "Команды", "shield"],
-    ["more", "Ещё", "more"],
-  ]
+  ];
+  if (state.adminOwner) tabs.push(["live", "Эфир", "live"]);
+  tabs.push(["more", "Ещё", "more"]);
+  const buttons = tabs
     .map(([id, label, glyph]) => {
       const current = state.tab === id && !state.view ? "page" : "false";
       const pressed = state.tab === id ? "true" : "false";
       return `<button class="tab" type="button" data-action="tab" data-tab="${id}" aria-current="${current}" aria-pressed="${pressed}">${icon(glyph)}<span>${label}</span></button>`;
     })
     .join("");
+  const tabClass = state.adminOwner ? "tabbar tabs-5" : "tabbar";
   return `<div class="app">
     <header class="header">
       <img class="brand-avatar" src="${esc(avatar)}" alt="" width="44" height="44">
@@ -394,13 +449,14 @@ function shell(state, content) {
       </div>
     </header>
     <main class="main">${content}</main>
-    <nav class="tabbar" aria-label="Разделы">${tabs}</nav>
+    <nav class="${tabClass}" aria-label="Разделы">${buttons}</nav>
   </div>`;
 }
 
 export function renderApp(state, manifest, now) {
   let content = "";
-  if (state.status === "loading") content = '<p class="empty">Загружаем расписание…</p>';
+  if (state.tab === "live" && state.adminOwner) content = renderLive(state, manifest, now);
+  else if (state.status === "loading") content = '<p class="empty">Загружаем расписание…</p>';
   else if (state.status === "error") {
     content = `<div class="empty"><p>${esc(state.error)}</p><button class="btn btn-primary" type="button" data-action="retry">Повторить</button></div>`;
   } else if (state.view?.type === "team") content = renderTeam(state, manifest, now);

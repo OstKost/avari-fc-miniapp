@@ -1,5 +1,6 @@
 import "./style.css";
 import manifest from "./crest-manifest.json";
+import { canSendData, isLiveLocked, isOwner, liveOptInPayload, parseAdminParam } from "./admin.js";
 import { buildCalendar, downloadText, fileSlug } from "./ics.js";
 import { renderApp, shiftMonth, updateCountdowns } from "./render.js";
 import { applyFilter, compareMatches, featuredMatch, isOnCalendarList, loadSchedule, moscowParts } from "./schedule.js";
@@ -12,6 +13,7 @@ import {
   openExternal,
   shareMatch,
   syncChrome,
+  telegramApp,
 } from "./telegram.js";
 
 const app = document.getElementById("app");
@@ -31,6 +33,8 @@ const state = {
   favourites: [],
   onMain: null,
   keepScroll: false,
+  adminOwner: false,
+  admin: { mode: "loading", matches: [], text: "", error: "" },
 };
 
 let depth = 0;
@@ -49,6 +53,7 @@ function parseHash(hash) {
   if (head === "calendar") return { tab: "calendar", view: null };
   if (head === "teams") return { tab: "teams", view: null };
   if (head === "more") return { tab: "more", view: null };
+  if (head === "live") return { tab: "live", view: null };
   if (head === "team" && tail) return { tab: "teams", view: { type: "team", id: tail } };
   if (head === "day" && /^\d{4}-\d{2}-\d{2}$/.test(tail)) {
     return { tab: "calendar", view: { type: "day", date: tail } };
@@ -63,7 +68,7 @@ function applyRoute() {
     if (!booted) state.tab = "calendar";
     state.view = parsed.view;
   } else {
-    state.tab = parsed.tab;
+    state.tab = parsed.tab === "live" && !state.adminOwner ? "home" : parsed.tab;
     state.view = parsed.view;
   }
   if (state.view?.type === "day") {
@@ -139,6 +144,9 @@ function mainSpec() {
       },
     };
   }
+  if (!state.view && state.tab === "live" && state.admin.mode === "ready" && state.admin.matches.length > 0) {
+    return { text: "Сохранить", run: () => saveLive() };
+  }
   if (!state.view && (state.tab === "home" || state.tab === "more")) {
     return { text: "Открыть канал", run: () => openChannel() };
   }
@@ -172,7 +180,7 @@ function featuredKey() {
 
 app.addEventListener("click", (event) => {
   const el = event.target.closest("[data-action]");
-  if (!el || !app.contains(el) || el.hasAttribute("disabled")) return;
+  if (!el || !app.contains(el) || el.hasAttribute("disabled") || el.getAttribute("aria-disabled") === "true") return;
   const action = el.dataset.action;
   if (action === "nav") {
     event.preventDefault();
@@ -261,7 +269,19 @@ app.addEventListener("click", (event) => {
   }
   if (action === "retry") {
     boot();
+    return;
   }
+  if (action === "live") {
+    const match = state.admin.matches.find((item) => item.id === el.dataset.id);
+    if (!match || isLiveLocked(match.kickoff, Date.now())) return;
+    match.live = !match.live;
+    state.admin.error = "";
+    haptic("select");
+    state.keepScroll = true;
+    render();
+    return;
+  }
+  if (action === "live-save") saveLive();
 });
 
 document.addEventListener(
@@ -308,6 +328,64 @@ async function adoptCloudPrefs(generation, stamp) {
   }
 }
 
+const ADMIN_HINT = "Откройте этот экран кнопкой в уведомлении бота. Список матчей и сохранение работают только оттуда.";
+const ADMIN_BAD = "Не удалось прочитать список матчей. Откройте уведомление бота ещё раз.";
+
+function readOwner() {
+  try {
+    return isOwner(telegramApp()?.initDataUnsafe?.user?.id);
+  } catch {
+    return false;
+  }
+}
+
+function openAdminFromQuery() {
+  if (!state.adminOwner) return;
+  const params = new URLSearchParams(location.search);
+  if (params.get("admin") !== "1") return;
+  if (location.hash && location.hash !== "#" && location.hash !== "#/") return;
+  history.replaceState({ app: true }, "", `${location.pathname}${location.search}#/live`);
+}
+
+async function loadAdmin() {
+  if (!state.adminOwner) return;
+  const params = new URLSearchParams(location.search);
+  if (!canSendData(telegramApp()) || !params.get("m")) {
+    state.admin = { mode: "hint", matches: [], text: ADMIN_HINT, error: "" };
+    render();
+    return;
+  }
+  const parsed = await parseAdminParam(params.get("m"));
+  if (!parsed.ok) {
+    state.admin = { mode: "hint", matches: [], text: ADMIN_BAD, error: "" };
+  } else {
+    state.admin = { mode: "ready", matches: parsed.matches, text: "", error: "" };
+  }
+  render();
+}
+
+function saveLive() {
+  if (state.admin.mode !== "ready") return;
+  const payload = liveOptInPayload(state.admin.matches);
+  if (!payload.ok) {
+    state.admin.error = "Слишком много матчей, выбор не помещается в сообщение боту.";
+    render();
+    return;
+  }
+  const tg = telegramApp();
+  if (!canSendData(tg)) {
+    state.admin = { mode: "hint", matches: state.admin.matches, text: ADMIN_HINT, error: "" };
+    render();
+    return;
+  }
+  try {
+    tg.sendData(payload.json);
+  } catch {
+    state.admin.error = "Не удалось отправить выбор. Откройте экран кнопкой в уведомлении бота.";
+    render();
+  }
+}
+
 async function boot() {
   const generation = ++bootGeneration;
   state.status = "loading";
@@ -340,10 +418,24 @@ try {
 } catch {
   /* old client */
 }
+state.adminOwner = readOwner();
+openAdminFromQuery();
 applyRoute();
+void loadAdmin();
 boot();
 
+let lockSignature = "";
+
 setInterval(() => {
+  if (state.tab === "live" && state.admin.mode === "ready") {
+    const next = state.admin.matches.map((match) => (isLiveLocked(match.kickoff, Date.now()) ? "1" : "0")).join("");
+    if (next !== lockSignature) {
+      lockSignature = next;
+      state.keepScroll = true;
+      render();
+    }
+    return;
+  }
   if (state.status !== "ready") return;
   const next = featuredKey();
   if (next !== lastFeatured) {
