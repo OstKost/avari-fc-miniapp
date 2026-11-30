@@ -4,7 +4,9 @@ import test from "node:test";
 import { renderApp } from "../src/render.js";
 import {
   OWNER_ID,
+  adminAccess,
   canSendData,
+  displayTier,
   groupAdminMatches,
   isLiveLocked,
   isOwner,
@@ -122,6 +124,32 @@ test("sendData is available only when the client exposes it", () => {
   assert.equal(canSendData({ isVersionAtLeast: () => true }), false);
 });
 
+test("keyboard launch shows the live tab when the user id is missing", () => {
+  assert.equal(adminAccess({ admin: "1", payloadOk: true, userId: null }), "matches");
+  assert.equal(adminAccess({ admin: "1", payloadOk: true, userId: undefined }), "matches");
+  assert.equal(adminAccess({ admin: "1", payloadOk: true, userId: OWNER_ID }), "matches");
+  assert.equal(adminAccess({ admin: "1", payloadOk: true, userId: 1 }), "hidden");
+  assert.equal(adminAccess({ admin: "1", payloadOk: false, userId: null }), "diagnostic");
+  assert.equal(adminAccess({ admin: "0", payloadOk: true, userId: null }), "hidden");
+});
+
+test("tier badge uses the payload and diamond overrides both favourites", async () => {
+  const parsed = await parseAdminParam(b64url(Buffer.from(JSON.stringify({
+    v: 1,
+    matches: [{ ...SAMPLE.matches[0], tier: "gold", home: "Арсенал", away: "Барселона" }],
+  }), "utf8")));
+  assert.equal(parsed.matches[0].tier, "gold");
+  assert.equal(displayTier(parsed.matches[0], []), "gold");
+  assert.equal(displayTier(parsed.matches[0], ["arsenal"]), "gold");
+  assert.equal(displayTier(parsed.matches[0], ["arsenal", "barcelona"]), "diamond");
+  assert.equal(displayTier({ home: "Арсенал", away: "Брентфорд" }, ["arsenal"]), null);
+  const ranked = groupAdminMatches([
+    { ...parsed.matches[0], id: "low", tier: "bronze", kickoff: 1 },
+    { ...parsed.matches[0], id: "high", tier: "platinum", home: "Арсенал", away: "Брентфорд", kickoff: 2 },
+  ], 0, { sort: "tier", favourites: ["arsenal", "barcelona"] });
+  assert.deepEqual(ranked[0].matches.map((match) => match.id), ["low", "high"]);
+});
+
 test("the admin tab is owner-only and locks a match inside five minutes", () => {
   const now = Date.parse("2026-12-03T22:26:00+03:00");
   const matches = [
@@ -159,6 +187,40 @@ test("the admin tab is owner-only and locks a match inside five minutes", () => 
   }, {}, now);
   assert.match(ownerHtml, /Эфир/);
   assert.match(ownerHtml, /data-action="live-save"/);
+  const keyboardHtml = renderApp({
+    status: "ready",
+    tab: "live",
+    view: null,
+    adminVisible: true,
+    admin: {
+      mode: "ready",
+      sort: "time",
+      matches: [{ ...matches[1], tier: "silver", kickoff: matches[1].kickoff }],
+      error: "",
+    },
+    matches: [],
+    filter: [],
+    favourites: [],
+    year: 2026,
+    month: 12,
+    mode: "month",
+  }, {}, now);
+  assert.match(keyboardHtml, /data-tab="live"/);
+  assert.match(keyboardHtml, /🥈 Серебро/);
+  const diagnosticHtml = renderApp({
+    status: "ready",
+    tab: "live",
+    view: null,
+    adminVisible: true,
+    admin: { mode: "hint", sort: "time", matches: [], text: "Нет данных о матчах в ссылке.", error: "" },
+    matches: [],
+    filter: ["arsenal"],
+    favourites: [],
+    year: 2026,
+    month: 12,
+    mode: "month",
+  }, {}, now);
+  assert.match(diagnosticHtml, /Нет данных о матчах в ссылке/);
   assert.match(ownerHtml, /Арсенал/);
   assert.match(ownerHtml, /aria-disabled="true"/);
   assert.match(ownerHtml, /aria-checked="true"/);

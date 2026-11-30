@@ -664,6 +664,45 @@ button {
   font-size: 13px;
 }
 
+.tier {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.tier-bronze { color: #e0a070; }
+.tier-silver { color: #d5dde6; }
+.tier-gold { color: var(--gold); }
+.tier-platinum { color: #9fd6ff; }
+.tier-diamond { color: #b9f2ff; }
+
+.live-row.tier-bronze,
+.match-card.tier-bronze,
+.feature.tier-bronze { box-shadow: inset 3px 0 0 #e0a070; }
+
+.live-row.tier-silver,
+.match-card.tier-silver,
+.feature.tier-silver { box-shadow: inset 3px 0 0 #d5dde6; }
+
+.live-row.tier-gold,
+.match-card.tier-gold,
+.feature.tier-gold { box-shadow: inset 3px 0 0 var(--gold); }
+
+.live-row.tier-platinum,
+.match-card.tier-platinum,
+.feature.tier-platinum { box-shadow: inset 3px 0 0 #9fd6ff; }
+
+.live-row.tier-diamond,
+.match-card.tier-diamond,
+.feature.tier-diamond { box-shadow: inset 3px 0 0 #b9f2ff; }
+
 .live-row {
   display: flex;
   align-items: center;

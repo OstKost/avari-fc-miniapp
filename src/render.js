@@ -8,7 +8,7 @@ import {
   hostOf,
   pluralMatches,
 } from "./format.js";
-import { groupAdminMatches } from "./admin.js";
+import { displayTier, groupAdminMatches, TIER_LABEL } from "./admin.js";
 import {
   applyFilter,
   dateKey,
@@ -78,15 +78,39 @@ function backLink(hash, label) {
   return `<a class="back" href="#/${hash}" data-action="nav" data-hash="${esc(hash)}">${icon("back")}<span>${esc(label)}</span></a>`;
 }
 
-function matchCard(match, manifest, now) {
+function shownTier(match, state) {
+  if (match.shownTier) return match.shownTier;
+  return displayTier({
+    tier: state.tierById?.[match.id] || match.tier || null,
+    home: match.home,
+    away: match.away,
+    team: match.team,
+    opponent: match.opponent,
+  }, state.favourites || []);
+}
+
+function tierBadge(match, state) {
+  const tier = shownTier(match, state);
+  const label = TIER_LABEL[tier];
+  if (!label) return "";
+  return `<span class="tier tier-${tier}">${label}</span>`;
+}
+
+function tierClass(match, state) {
+  const tier = shownTier(match, state);
+  return tier ? ` tier-${tier}` : "";
+}
+
+function matchCard(match, manifest, now, state = {}) {
   const sides = matchSides(match, manifest);
   const phase = phaseOf(match, now);
   const hash = `match/${encodeURIComponent(match.id)}`;
-  return `<article class="card match-card" style="--team:${sides.tracked.color}">
+  return `<article class="card match-card${tierClass(match, state)}" style="--team:${sides.tracked.color}">
     <a class="match-open" href="#/${hash}" data-action="nav" data-hash="${esc(hash)}">
       <div class="match-kicker">
         <time datetime="${esc(match.date)}">${esc(formatMatchDate(match.date))}</time>
         <span>${esc(formatTime(match.time_msk))}</span>
+        ${tierBadge(match, state)}
       </div>
       <div class="sides">
         ${sideBlock(sides.home, "md")}
@@ -119,9 +143,9 @@ function renderHome(state, manifest, now) {
       countdown = `<p class="countdown-label">статус</p><p class="countdown countdown-small">предварительно</p>`;
     }
     const hash = `match/${encodeURIComponent(match.id)}`;
-    hero = `<article class="card feature" style="--team:${sides.tracked.color}">
+    hero = `<article class="card feature${tierClass(match, state)}" style="--team:${sides.tracked.color}">
       <a class="feature-open" href="#/${hash}" data-action="nav" data-hash="${esc(hash)}">
-        <p class="kicker">Следующий матч</p>
+        <p class="kicker">Следующий матч ${tierBadge(match, state)}</p>
         <div class="sides sides-lg">
           ${sideBlock(sides.home, "lg")}
           <span class="vs" aria-hidden="true">—</span>
@@ -161,8 +185,8 @@ function renderHome(state, manifest, now) {
   return `<p class="lede">Канал про «Арсенал», «Барселону», «Реал», «Галатасарай», «Ростов», «ПСЖ» и сборные Испании и Франции. Новости с источником и live по матчам избранных команд. Время — МСК.</p>
     ${hero}
     <button class="btn btn-ghost wide gap" type="button" data-action="ics-filter" ${upcomingCount ? "" : "disabled"}>Предстоящие выбранных команд (.ics)</button>
-    ${restToday.length ? `<h2 class="section-title">Ещё сегодня</h2>${restToday.map((match) => matchCard(match, manifest, now)).join("")}` : ""}
-    ${later.length ? `<h2 class="section-title">Дальше</h2>${later.map((match) => matchCard(match, manifest, now)).join("")}` : ""}
+    ${restToday.length ? `<h2 class="section-title">Ещё сегодня</h2>${restToday.map((match) => matchCard(match, manifest, now, state)).join("")}` : ""}
+    ${later.length ? `<h2 class="section-title">Дальше</h2>${later.map((match) => matchCard(match, manifest, now, state)).join("")}` : ""}
     ${favBlock}`;
 }
 
@@ -194,7 +218,7 @@ function renderCalendar(state, manifest, now) {
   if (state.filter.length === 0) {
     body = `<div class="empty"><p>Ни одна команда не выбрана.</p><button class="btn btn-primary" type="button" data-action="filter-all">Показать все</button></div>`;
   } else if (state.mode === "list") {
-    body = renderGrouped(upcoming, manifest, now, "Нет предстоящих матчей по выбранным командам.");
+    body = renderGrouped(upcoming, manifest, now, "Нет предстоящих матчей по выбранным командам.", state);
   } else {
     body = renderMonth(state, selected, now);
   }
@@ -246,7 +270,7 @@ function renderMonth(state, matches, now) {
     <div class="month-grid">${days}</div>`;
 }
 
-function renderGrouped(matches, manifest, now, emptyText) {
+function renderGrouped(matches, manifest, now, emptyText, state = {}) {
   if (matches.length === 0) return `<p class="empty">${esc(emptyText)}</p>`;
   let html = "";
   let last = "";
@@ -255,7 +279,7 @@ function renderGrouped(matches, manifest, now, emptyText) {
       html += `<h3 class="day-heading">${esc(formatFullDate(match.date))}</h3>`;
       last = match.date;
     }
-    html += matchCard(match, manifest, now);
+    html += matchCard(match, manifest, now, state);
   }
   return html;
 }
@@ -268,7 +292,7 @@ function renderDay(state, manifest, now) {
   return `${backLink("calendar", "Календарь")}
     <h2 class="view-title">${esc(formatFullDate(date))}</h2>
     <p class="hint">${esc(pluralMatches(matches.length))}</p>
-    ${matches.length ? matches.map((match) => matchCard(match, manifest, now)).join("") : '<p class="empty">В этот день матчей выбранных команд нет.</p>'}`;
+    ${matches.length ? matches.map((match) => matchCard(match, manifest, now, state)).join("") : '<p class="empty">В этот день матчей выбранных команд нет.</p>'}`;
 }
 
 function renderTeams(state, manifest, now) {
@@ -310,9 +334,9 @@ function renderTeam(state, manifest, now) {
     </header>
     <button class="btn btn-ghost wide gap" type="button" data-action="ics-team" data-team="${team.id}" ${upcoming.length ? "" : "disabled"}>Скачать предстоящие .ics</button>
     <h3 class="section-title">Ближайшие</h3>
-    ${upcoming.length ? upcoming.map((match) => matchCard(match, manifest, now)).join("") : '<p class="empty">Ближайших матчей в расписании нет.</p>'}
+    ${upcoming.length ? upcoming.map((match) => matchCard(match, manifest, now, state)).join("") : '<p class="empty">Ближайших матчей в расписании нет.</p>'}
     <h3 class="section-title">Уже сыгранные и прошедшие</h3>
-    ${recent.length ? recent.map((match) => matchCard(match, manifest, now)).join("") : '<p class="empty">Прошедших матчей в файле расписания нет.</p>'}`;
+    ${recent.length ? recent.map((match) => matchCard(match, manifest, now, state)).join("") : '<p class="empty">Прошедших матчей в файле расписания нет.</p>'}`;
 }
 
 function renderMatch(state, manifest, now) {
@@ -330,8 +354,9 @@ function renderMatch(state, manifest, now) {
     ? `<button class="link-row" type="button" data-action="link" data-url="${esc(match.source_url)}"><span>Источник</span><span class="host">${esc(hostOf(match.source_url))}</span></button>`
     : "";
   return `${backLink(parent, parentLabel)}
-    <article class="card feature" style="--team:${sides.tracked.color}">
+    <article class="card feature${tierClass(match, state)}" style="--team:${sides.tracked.color}">
       <div class="feature-body">
+        ${tierBadge(match, state)}
         <div class="sides sides-lg">
           ${sideBlock(sides.home, "lg")}
           <span class="vs" aria-hidden="true">—</span>
@@ -385,15 +410,24 @@ function moscowClock(ms) {
   return `${hours}:${minutes} МСК`;
 }
 
+function showAdmin(state) {
+  return state.adminVisible ?? state.adminOwner;
+}
+
 function renderLive(state, manifest, now) {
-  const admin = state.admin ?? { mode: "loading" };
+  const admin = state.admin ?? { mode: "loading", sort: "time" };
   if (admin.mode === "loading") return '<p class="empty">Читаем список матчей…</p>';
   if (admin.mode !== "ready") {
-    return `<div class="empty"><h2 class="view-title">Эфир</h2><p>${esc(admin.text || "")}</p></div>`;
+    return `<div class="empty"><h2 class="view-title">Эфир</h2><p>${esc(admin.text || "Нет данных о матчах в ссылке.")}</p></div>`;
   }
-  const groups = groupAdminMatches(admin.matches, now);
-  if (groups.length === 0) {
-    return '<h2 class="view-title">Эфир</h2><p class="empty">В этом уведомлении нет матчей.</p>';
+  const sort = admin.sort === "tier" ? "tier" : "time";
+  const groups = groupAdminMatches(admin.matches, now, { sort, favourites: state.favourites || [] });
+  const sorter = `<div class="segment" role="tablist" aria-label="Порядок матчей">
+    <button type="button" role="tab" aria-selected="${sort === "time"}" data-action="live-sort" data-sort="time">По времени</button>
+    <button type="button" role="tab" aria-selected="${sort === "tier"}" data-action="live-sort" data-sort="tier">По уровню</button>
+  </div>`;
+  if (groups.length === 0 || groups.every((group) => group.matches.length === 0)) {
+    return `<h2 class="view-title">Эфир</h2>${sorter}<p class="empty">В этом уведомлении нет матчей.</p>`;
   }
   const blocks = groups
     .map((group) => {
@@ -402,9 +436,10 @@ function renderLive(state, manifest, now) {
           const home = sideMeta(match.home, manifest);
           const away = sideMeta(match.away, manifest);
           const note = match.locked ? " · выбор закрыт" : "";
-          return `<article class="card live-row">
+          const when = group.date ? moscowClock(match.kickoff) : `${formatMatchDate(moscowParts(new Date(match.kickoff)).key)} · ${moscowClock(match.kickoff)}`;
+          return `<article class="card live-row${tierClass(match, state)}">
             <div class="live-copy">
-              <p class="when">${esc(moscowClock(match.kickoff))}</p>
+              <p class="when">${esc(when)} ${tierBadge(match, state)}</p>
               <p class="live-sides">${crestHtml(home, "sm")}<span>${esc(match.home)} — ${esc(match.away)}</span>${crestHtml(away, "sm")}</p>
               <p class="tournament">${esc(match.comp)}${esc(note)}</p>
             </div>
@@ -412,12 +447,14 @@ function renderLive(state, manifest, now) {
           </article>`;
         })
         .join("");
-      return `<h2 class="section-title">${esc(formatMatchDate(group.date))}</h2>${rows}`;
+      const heading = group.date ? `<h2 class="section-title">${esc(formatMatchDate(group.date))}</h2>` : "";
+      return `${heading}${rows}`;
     })
     .join("");
   const error = admin.error ? `<p class="hint">${esc(admin.error)}</p>` : "";
   return `<h2 class="view-title">Эфир</h2>
     <p class="lede">Отметьте матчи, по которым в канале будет live. За пять минут до начала переключатель закрывается.</p>
+    ${sorter}
     ${blocks}
     ${error}
     <button class="btn btn-primary wide gap" type="button" data-action="live-save">Сохранить</button>`;
@@ -430,7 +467,7 @@ function shell(state, content) {
     ["calendar", "Календарь", "calendar"],
     ["teams", "Команды", "shield"],
   ];
-  if (state.adminOwner) tabs.push(["live", "Эфир", "live"]);
+  if (showAdmin(state)) tabs.push(["live", "Эфир", "live"]);
   tabs.push(["more", "Ещё", "more"]);
   const buttons = tabs
     .map(([id, label, glyph]) => {
@@ -439,7 +476,7 @@ function shell(state, content) {
       return `<button class="tab" type="button" data-action="tab" data-tab="${id}" aria-current="${current}" aria-pressed="${pressed}">${icon(glyph)}<span>${label}</span></button>`;
     })
     .join("");
-  const tabClass = state.adminOwner ? "tabbar tabs-5" : "tabbar";
+  const tabClass = showAdmin(state) ? "tabbar tabs-5" : "tabbar";
   return `<div class="app">
     <header class="header">
       <img class="brand-avatar" src="${esc(avatar)}" alt="" width="44" height="44">
@@ -455,7 +492,7 @@ function shell(state, content) {
 
 export function renderApp(state, manifest, now) {
   let content = "";
-  if (state.tab === "live" && state.adminOwner) content = renderLive(state, manifest, now);
+  if (state.tab === "live" && showAdmin(state)) content = renderLive(state, manifest, now);
   else if (state.status === "loading") content = '<p class="empty">Загружаем расписание…</p>';
   else if (state.status === "error") {
     content = `<div class="empty"><p>${esc(state.error)}</p><button class="btn btn-primary" type="button" data-action="retry">Повторить</button></div>`;

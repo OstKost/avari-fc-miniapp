@@ -1,6 +1,6 @@
 import "./style.css";
 import manifest from "./crest-manifest.json";
-import { canSendData, isLiveLocked, isOwner, liveOptInPayload, parseAdminParam } from "./admin.js";
+import { adminAccess, canSendData, isLiveLocked, liveOptInPayload, parseAdminParam } from "./admin.js";
 import { buildCalendar, downloadText, fileSlug } from "./ics.js";
 import { renderApp, shiftMonth, updateCountdowns } from "./render.js";
 import { applyFilter, compareMatches, featuredMatch, isOnCalendarList, loadSchedule, moscowParts } from "./schedule.js";
@@ -34,7 +34,9 @@ const state = {
   onMain: null,
   keepScroll: false,
   adminOwner: false,
-  admin: { mode: "loading", matches: [], text: "", error: "" },
+  adminVisible: false,
+  tierById: {},
+  admin: { mode: "loading", matches: [], text: "", error: "", sort: "time" },
 };
 
 let depth = 0;
@@ -68,7 +70,7 @@ function applyRoute() {
     if (!booted) state.tab = "calendar";
     state.view = parsed.view;
   } else {
-    state.tab = parsed.tab === "live" && !state.adminOwner ? "home" : parsed.tab;
+    state.tab = parsed.tab === "live" && !(state.adminVisible ?? state.adminOwner) ? "home" : parsed.tab;
     state.view = parsed.view;
   }
   if (state.view?.type === "day") {
@@ -281,7 +283,15 @@ app.addEventListener("click", (event) => {
     render();
     return;
   }
-  if (action === "live-save") saveLive();
+  if (action === "live-save") {
+    saveLive();
+    return;
+  }
+  if (action === "live-sort") {
+    state.admin.sort = el.dataset.sort === "tier" ? "tier" : "time";
+    state.keepScroll = true;
+    render();
+  }
 });
 
 document.addEventListener(
@@ -329,18 +339,20 @@ async function adoptCloudPrefs(generation, stamp) {
 }
 
 const ADMIN_HINT = "Откройте этот экран кнопкой в уведомлении бота. Список матчей и сохранение работают только оттуда.";
-const ADMIN_BAD = "Не удалось прочитать список матчей. Откройте уведомление бота ещё раз.";
+const ADMIN_BAD = "Нет данных о матчах в ссылке.";
 
-function readOwner() {
+function readUserId() {
   try {
-    return isOwner(telegramApp()?.initDataUnsafe?.user?.id);
+    const id = telegramApp()?.initDataUnsafe?.user?.id;
+    if (id == null || id === "") return null;
+    return id;
   } catch {
-    return false;
+    return null;
   }
 }
 
 function openAdminFromQuery() {
-  if (!state.adminOwner) return;
+  if (!(state.adminVisible ?? state.adminOwner)) return;
   const params = new URLSearchParams(location.search);
   if (params.get("admin") !== "1") return;
   if (location.hash && location.hash !== "#" && location.hash !== "#/") return;
@@ -348,18 +360,28 @@ function openAdminFromQuery() {
 }
 
 async function loadAdmin() {
-  if (!state.adminOwner) return;
   const params = new URLSearchParams(location.search);
-  if (!canSendData(telegramApp()) || !params.get("m")) {
-    state.admin = { mode: "hint", matches: [], text: ADMIN_HINT, error: "" };
+  const raw = params.get("m");
+  const parsed = raw ? await parseAdminParam(raw) : { ok: false };
+  const payloadOk = parsed.ok === true && parsed.matches.length > 0;
+  const access = adminAccess({ admin: params.get("admin"), payloadOk, userId: readUserId() });
+  state.adminVisible = access !== "hidden";
+  state.adminOwner = state.adminVisible;
+  if (access === "hidden") {
+    state.admin = { mode: "hidden", matches: [], text: "", error: "", sort: "time" };
+    state.tierById = {};
+    if (state.tab === "live") state.tab = "home";
     render();
     return;
   }
-  const parsed = await parseAdminParam(params.get("m"));
-  if (!parsed.ok) {
-    state.admin = { mode: "hint", matches: [], text: ADMIN_BAD, error: "" };
+  openAdminFromQuery();
+  applyRoute();
+  if (access === "diagnostic") {
+    state.admin = { mode: "hint", matches: [], text: ADMIN_BAD, error: "", sort: "time" };
+    state.tierById = {};
   } else {
-    state.admin = { mode: "ready", matches: parsed.matches, text: "", error: "" };
+    state.admin = { mode: "ready", matches: parsed.matches, text: "", error: "", sort: state.admin.sort || "time" };
+    state.tierById = Object.fromEntries(parsed.matches.filter((match) => match.tier).map((match) => [match.id, match.tier]));
   }
   render();
 }
@@ -418,7 +440,13 @@ try {
 } catch {
   /* old client */
 }
-state.adminOwner = readOwner();
+const earlyAccess = adminAccess({
+  admin: new URLSearchParams(location.search).get("admin"),
+  payloadOk: true,
+  userId: readUserId(),
+});
+state.adminVisible = earlyAccess !== "hidden";
+state.adminOwner = state.adminVisible;
 openAdminFromQuery();
 applyRoute();
 void loadAdmin();

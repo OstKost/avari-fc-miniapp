@@ -1,11 +1,44 @@
 import { moscowParts } from "./schedule.js";
+import { teamById, teamBySheetName } from "./teams.js";
 
 export const OWNER_ID = 132058094;
 export const LOCK_MS = 5 * 60 * 1000;
 export const SEND_LIMIT = 4096;
 
+export const TIER_RANK = { bronze: 1, silver: 2, gold: 3, platinum: 4, diamond: 5 };
+
+export const TIER_LABEL = {
+  bronze: "🥉 Бронза",
+  silver: "🥈 Серебро",
+  gold: "🥇 Золото",
+  platinum: "💠 Платина",
+  diamond: "💎 Бриллиант",
+};
+
 export function isOwner(userId) {
   return Number(userId) === OWNER_ID;
+}
+
+export function adminAccess({ admin, payloadOk, userId }) {
+  const requested = admin === true || admin === "1" || admin === 1;
+  if (!requested) return "hidden";
+  const hasUser = userId != null && userId !== "";
+  if (hasUser && !isOwner(userId)) return "hidden";
+  return payloadOk ? "matches" : "diagnostic";
+}
+
+function trackedId(value) {
+  if (!value) return null;
+  if (teamById(value)) return value;
+  return teamBySheetName(value)?.id ?? null;
+}
+
+export function displayTier(match, favouriteIds = []) {
+  const favourites = new Set(favouriteIds);
+  const ids = [match.home, match.away, match.team, match.opponent].map(trackedId).filter(Boolean);
+  const unique = [...new Set(ids)];
+  if (unique.length >= 2 && unique.every((id) => favourites.has(id))) return "diamond";
+  return TIER_RANK[match.tier] ? match.tier : null;
 }
 
 export function canSendData(tg) {
@@ -36,9 +69,9 @@ async function textFromBytes(bytes) {
   if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
     const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
     const buffer = await new Response(stream).arrayBuffer();
-    return new TextDecoder().decode(buffer);
+    return new TextDecoder("utf-8").decode(buffer);
   }
-  return new TextDecoder().decode(bytes);
+  return new TextDecoder("utf-8").decode(bytes);
 }
 
 function normalizeMatches(data) {
@@ -58,6 +91,7 @@ function normalizeMatches(data) {
       comp: String(item.comp ?? ""),
       kickoff,
       live: item.live === true,
+      tier: TIER_RANK[item.tier] ? item.tier : null,
     });
   }
   return matches;
@@ -75,21 +109,36 @@ export async function parseAdminParam(raw) {
   }
 }
 
-export function groupAdminMatches(matches, now) {
-  const sorted = matches.slice().sort((left, right) => {
-    if (left.kickoff !== right.kickoff) return left.kickoff - right.kickoff;
-    if (left.id < right.id) return -1;
-    if (left.id > right.id) return 1;
-    return 0;
-  });
+function byKickoff(left, right) {
+  if (left.kickoff !== right.kickoff) return left.kickoff - right.kickoff;
+  if (left.id < right.id) return -1;
+  if (left.id > right.id) return 1;
+  return 0;
+}
+
+export function groupAdminMatches(matches, now, options = {}) {
+  const favourites = options.favourites ?? [];
+  const prepared = matches.map((match) => ({
+    ...match,
+    shownTier: displayTier(match, favourites),
+    locked: isLiveLocked(match.kickoff, now),
+  }));
+  if (options.sort === "tier") {
+    prepared.sort((left, right) => {
+      const rank = (TIER_RANK[right.shownTier] || 0) - (TIER_RANK[left.shownTier] || 0);
+      if (rank !== 0) return rank;
+      return byKickoff(left, right);
+    });
+    return [{ date: "", matches: prepared }];
+  }
+  prepared.sort(byKickoff);
   const groups = [];
-  for (const match of sorted) {
+  for (const match of prepared) {
     const date = moscowParts(new Date(match.kickoff)).key;
-    const locked = isLiveLocked(match.kickoff, now);
     const last = groups[groups.length - 1];
     const group = last && last.date === date ? last : { date, matches: [] };
     if (group !== last) groups.push(group);
-    group.matches.push({ ...match, locked });
+    group.matches.push(match);
   }
   return groups;
 }
