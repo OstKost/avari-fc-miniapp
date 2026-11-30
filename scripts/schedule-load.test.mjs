@@ -1,12 +1,18 @@
 import assert from "node:assert/strict";
 import { afterEach } from "node:test";
 import test from "node:test";
-import { loadSchedule, SCHEDULE_TIMEOUT_MS } from "../src/schedule.js";
+import { loadSchedule, normalizeScheduleMatch, SCHEDULE_TIMEOUT_MS } from "../src/schedule.js";
 
 const originalFetch = globalThis.fetch;
 
 afterEach(() => {
   globalThis.fetch = originalFetch;
+});
+
+test("schedule keeps an optional tier and drops an unknown one", () => {
+  assert.equal(normalizeScheduleMatch({ id: "a", tier: "silver" }).tier, "silver");
+  assert.equal("tier" in normalizeScheduleMatch({ id: "a" }), false);
+  assert.equal("tier" in normalizeScheduleMatch({ id: "a", tier: "legend" }), false);
 });
 
 test("schedule timeout is about 10 seconds", () => {

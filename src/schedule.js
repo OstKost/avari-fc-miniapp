@@ -94,6 +94,18 @@ function scheduleUrl(build) {
   return `${prefix}data/schedule.json?v=${encodeURIComponent(build || buildId())}`;
 }
 
+const SCHEDULE_TIERS = new Set(["bronze", "silver", "gold", "platinum", "diamond"]);
+
+export function normalizeScheduleMatch(match) {
+  if (!match || typeof match !== "object") return match;
+  if (!SCHEDULE_TIERS.has(match.tier)) {
+    if (!Object.prototype.hasOwnProperty.call(match, "tier")) return match;
+    const { tier, ...rest } = match;
+    return rest;
+  }
+  return match;
+}
+
 export async function loadSchedule({ timeoutMs = SCHEDULE_TIMEOUT_MS, build = "" } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -102,7 +114,7 @@ export async function loadSchedule({ timeoutMs = SCHEDULE_TIMEOUT_MS, build = ""
     if (!response.ok) throw new Error("http");
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("format");
-    return data.slice().sort(compareMatches);
+    return data.map(normalizeScheduleMatch).slice().sort(compareMatches);
   } finally {
     clearTimeout(timer);
   }

@@ -16,6 +16,9 @@ const COLUMNS = {
   id: "ID",
 };
 
+const OPTIONAL_TIER = "Уровень";
+const SCHEDULE_TIERS = new Set(["bronze", "silver", "gold", "platinum", "diamond"]);
+
 /**
  * Parse a CSV export of the «Расписание» tab.
  * Quoted fields may contain commas and newlines.
@@ -142,6 +145,10 @@ export function rowsToMatches(table) {
     };
     const result = resultFromStatus(match.status);
     if (result) match.result = result;
+    if (index.has(OPTIONAL_TIER)) {
+      const tier = cell(row, index, OPTIONAL_TIER).toLowerCase();
+      if (SCHEDULE_TIERS.has(tier)) match.tier = tier;
+    }
     matches.push(match);
   }
   matches.sort((a, b) => {

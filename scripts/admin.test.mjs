@@ -143,6 +143,9 @@ test("tier badge uses the payload and diamond overrides both favourites", async 
   assert.equal(displayTier(parsed.matches[0], ["arsenal"]), "gold");
   assert.equal(displayTier(parsed.matches[0], ["arsenal", "barcelona"]), "diamond");
   assert.equal(displayTier({ home: "Арсенал", away: "Брентфорд" }, ["arsenal"]), null);
+  assert.equal(displayTier({ team: "Арсенал", opponent: "Барселона" }, []), "platinum");
+  assert.equal(displayTier({ team: "Арсенал", opponent: "Барселона", tier: "gold" }, []), "gold");
+  assert.equal(displayTier({ team: "Галатасарай", opponent: "ПСЖ" }, ["galatasaray", "psg"]), "diamond");
   const ranked = groupAdminMatches([
     { ...parsed.matches[0], id: "low", tier: "bronze", kickoff: 1 },
     { ...parsed.matches[0], id: "high", tier: "platinum", home: "Арсенал", away: "Брентфорд", kickoff: 2 },

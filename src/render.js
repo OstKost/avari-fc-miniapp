@@ -89,11 +89,11 @@ function shownTier(match, state) {
   }, state.favourites || []);
 }
 
-function tierBadge(match, state) {
+function tierSticker(match, state) {
   const tier = shownTier(match, state);
   const label = TIER_LABEL[tier];
   if (!label) return "";
-  return `<span class="tier tier-${tier}">${label}</span>`;
+  return `<span class="tier-sticker tier-${tier}">${label}</span>`;
 }
 
 function tierClass(match, state) {
@@ -105,12 +105,13 @@ function matchCard(match, manifest, now, state = {}) {
   const sides = matchSides(match, manifest);
   const phase = phaseOf(match, now);
   const hash = `match/${encodeURIComponent(match.id)}`;
-  return `<article class="card match-card${tierClass(match, state)}" style="--team:${sides.tracked.color}">
+  const sticker = tierSticker(match, state);
+  return `<article class="card match-card${tierClass(match, state)}${sticker ? " has-sticker" : ""}" style="--team:${sides.tracked.color}">
+    ${sticker}
     <a class="match-open" href="#/${hash}" data-action="nav" data-hash="${esc(hash)}">
       <div class="match-kicker">
         <time datetime="${esc(match.date)}">${esc(formatMatchDate(match.date))}</time>
         <span>${esc(formatTime(match.time_msk))}</span>
-        ${tierBadge(match, state)}
       </div>
       <div class="sides">
         ${sideBlock(sides.home, "md")}
@@ -143,9 +144,11 @@ function renderHome(state, manifest, now) {
       countdown = `<p class="countdown-label">статус</p><p class="countdown countdown-small">предварительно</p>`;
     }
     const hash = `match/${encodeURIComponent(match.id)}`;
-    hero = `<article class="card feature${tierClass(match, state)}" style="--team:${sides.tracked.color}">
+    const heroSticker = tierSticker(match, state);
+    hero = `<article class="card feature${tierClass(match, state)}${heroSticker ? " has-sticker" : ""}" style="--team:${sides.tracked.color}">
+      ${heroSticker}
       <a class="feature-open" href="#/${hash}" data-action="nav" data-hash="${esc(hash)}">
-        <p class="kicker">Следующий матч ${tierBadge(match, state)}</p>
+        <p class="kicker">Следующий матч</p>
         <div class="sides sides-lg">
           ${sideBlock(sides.home, "lg")}
           <span class="vs" aria-hidden="true">—</span>
@@ -353,10 +356,11 @@ function renderMatch(state, manifest, now) {
   const source = match.source_url
     ? `<button class="link-row" type="button" data-action="link" data-url="${esc(match.source_url)}"><span>Источник</span><span class="host">${esc(hostOf(match.source_url))}</span></button>`
     : "";
+  const detailSticker = tierSticker(match, state);
   return `${backLink(parent, parentLabel)}
-    <article class="card feature${tierClass(match, state)}" style="--team:${sides.tracked.color}">
+    <article class="card feature${tierClass(match, state)}${detailSticker ? " has-sticker" : ""}" style="--team:${sides.tracked.color}">
+      ${detailSticker}
       <div class="feature-body">
-        ${tierBadge(match, state)}
         <div class="sides sides-lg">
           ${sideBlock(sides.home, "lg")}
           <span class="vs" aria-hidden="true">—</span>
@@ -437,9 +441,11 @@ function renderLive(state, manifest, now) {
           const away = sideMeta(match.away, manifest);
           const note = match.locked ? " · выбор закрыт" : "";
           const when = group.date ? moscowClock(match.kickoff) : `${formatMatchDate(moscowParts(new Date(match.kickoff)).key)} · ${moscowClock(match.kickoff)}`;
-          return `<article class="card live-row${tierClass(match, state)}">
+          const sticker = tierSticker(match, state);
+          return `<article class="card live-row${tierClass(match, state)}${sticker ? " has-sticker" : ""}">
+            ${sticker}
             <div class="live-copy">
-              <p class="when">${esc(when)} ${tierBadge(match, state)}</p>
+              <p class="when">${esc(when)}</p>
               <p class="live-sides">${crestHtml(home, "sm")}<span>${esc(match.home)} — ${esc(match.away)}</span>${crestHtml(away, "sm")}</p>
               <p class="tournament">${esc(match.comp)}${esc(note)}</p>
             </div>

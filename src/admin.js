@@ -33,12 +33,18 @@ function trackedId(value) {
   return teamBySheetName(value)?.id ?? null;
 }
 
+export function trackedSides(match) {
+  const ids = [match.home, match.away, match.team, match.opponent].map(trackedId).filter(Boolean);
+  return [...new Set(ids)];
+}
+
 export function displayTier(match, favouriteIds = []) {
   const favourites = new Set(favouriteIds);
-  const ids = [match.home, match.away, match.team, match.opponent].map(trackedId).filter(Boolean);
-  const unique = [...new Set(ids)];
+  const unique = trackedSides(match);
   if (unique.length >= 2 && unique.every((id) => favourites.has(id))) return "diamond";
-  return TIER_RANK[match.tier] ? match.tier : null;
+  if (TIER_RANK[match.tier]) return match.tier;
+  if (unique.length >= 2) return "platinum";
+  return null;
 }
 
 export function canSendData(tg) {

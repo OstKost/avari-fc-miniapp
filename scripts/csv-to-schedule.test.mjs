@@ -20,6 +20,17 @@ test("csv keeps commas inside quotes and extracts the score", () => {
   assert.equal(matches[1].status, "предварительно, время не назначено");
 });
 
+test("optional tier column is copied only when it is a known level", () => {
+  const csv = [
+    "Дата,Время МСК,Команда,Соперник,Турнир,Дома/в гостях,Статус,Источник,ID,Уровень",
+    "02.12.2026,21:00,Реал Мадрид,Реал Сосьедад,Ла Лига,в гостях,назначен,https://example.com,fixture:real:1,gold",
+    "02.12.2026,23:15,Арсенал,Брентфорд,АПЛ,в гостях,назначен,https://example.com,fixture:arsenal:1,легенда",
+  ].join("\n");
+  const matches = convertText(csv);
+  assert.equal(matches[0].tier, "gold");
+  assert.equal(matches[1].tier, undefined);
+});
+
 test("json export may start with a non-json line", () => {
   const body = {
     table: {
