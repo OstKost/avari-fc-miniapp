@@ -1,5 +1,6 @@
 import { moscowParts } from "./schedule.js";
 import { teamById, teamBySheetName } from "./teams.js";
+import { computeTier } from "./tiers.js";
 
 export const OWNER_ID = 132058094;
 export const LOCK_MS = 5 * 60 * 1000;
@@ -39,12 +40,7 @@ export function trackedSides(match) {
 }
 
 export function displayTier(match, favouriteIds = []) {
-  const favourites = new Set(favouriteIds);
-  const unique = trackedSides(match);
-  if (unique.length >= 2 && unique.every((id) => favourites.has(id))) return "diamond";
-  if (TIER_RANK[match.tier]) return match.tier;
-  if (unique.length >= 2) return "platinum";
-  return null;
+  return computeTier(match, favouriteIds);
 }
 
 export function canSendData(tg) {
