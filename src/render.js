@@ -8,7 +8,7 @@ import {
   hostOf,
   pluralMatches,
 } from "./format.js";
-import { displayTier, groupAdminMatches, TIER_LABEL } from "./admin.js";
+import { displayTier, groupAdminMatches } from "./admin.js";
 import {
   applyFilter,
   dateKey,
@@ -89,16 +89,29 @@ function shownTier(match, state) {
   }, state.favourites || []);
 }
 
+const TIER_ICON = {
+  bronze: "🥉",
+  silver: "🥈",
+  gold: "🥇",
+  platinum: "💠",
+  diamond: "💎",
+};
+
+const TIER_NAME = {
+  bronze: "бронза",
+  silver: "серебро",
+  gold: "золото",
+  platinum: "платина",
+  diamond: "бриллиант",
+};
+
 function tierSticker(match, state) {
   const tier = shownTier(match, state);
-  const label = TIER_LABEL[tier];
-  if (!label) return "";
-  return `<span class="tier-sticker tier-${tier}">${label}</span>`;
-}
-
-function tierClass(match, state) {
-  const tier = shownTier(match, state);
-  return tier ? ` tier-${tier}` : "";
+  const icon = TIER_ICON[tier];
+  const name = TIER_NAME[tier];
+  if (!icon || !name) return "";
+  const label = `Класс: ${name}`;
+  return `<span class="tier-icon tier-${tier}" role="img" aria-label="${esc(label)}" title="${esc(label)}">${icon}</span>`;
 }
 
 function matchCard(match, manifest, now, state = {}) {
@@ -106,7 +119,7 @@ function matchCard(match, manifest, now, state = {}) {
   const phase = phaseOf(match, now);
   const hash = `match/${encodeURIComponent(match.id)}`;
   const sticker = tierSticker(match, state);
-  return `<article class="card match-card${tierClass(match, state)}${sticker ? " has-sticker" : ""}" style="--team:${sides.tracked.color}">
+  return `<article class="card match-card${sticker ? " has-sticker" : ""}" style="--team:${sides.tracked.color}">
     ${sticker}
     <a class="match-open" href="#/${hash}" data-action="nav" data-hash="${esc(hash)}">
       <div class="match-kicker">
@@ -145,7 +158,7 @@ function renderHome(state, manifest, now) {
     }
     const hash = `match/${encodeURIComponent(match.id)}`;
     const heroSticker = tierSticker(match, state);
-    hero = `<article class="card feature${tierClass(match, state)}${heroSticker ? " has-sticker" : ""}" style="--team:${sides.tracked.color}">
+    hero = `<article class="card feature${heroSticker ? " has-sticker" : ""}" style="--team:${sides.tracked.color}">
       ${heroSticker}
       <a class="feature-open" href="#/${hash}" data-action="nav" data-hash="${esc(hash)}">
         <p class="kicker">Следующий матч</p>
@@ -358,7 +371,7 @@ function renderMatch(state, manifest, now) {
     : "";
   const detailSticker = tierSticker(match, state);
   return `${backLink(parent, parentLabel)}
-    <article class="card feature${tierClass(match, state)}${detailSticker ? " has-sticker" : ""}" style="--team:${sides.tracked.color}">
+    <article class="card feature${detailSticker ? " has-sticker" : ""}" style="--team:${sides.tracked.color}">
       ${detailSticker}
       <div class="feature-body">
         <div class="sides sides-lg">
@@ -442,7 +455,7 @@ function renderLive(state, manifest, now) {
           const note = match.locked ? " · выбор закрыт" : "";
           const when = group.date ? moscowClock(match.kickoff) : `${formatMatchDate(moscowParts(new Date(match.kickoff)).key)} · ${moscowClock(match.kickoff)}`;
           const sticker = tierSticker(match, state);
-          return `<article class="card live-row${tierClass(match, state)}${sticker ? " has-sticker" : ""}">
+          return `<article class="card live-row${sticker ? " has-sticker" : ""}">
             ${sticker}
             <div class="live-copy">
               <p class="when">${esc(when)}</p>

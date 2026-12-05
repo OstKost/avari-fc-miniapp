@@ -209,7 +209,9 @@ test("the admin tab is owner-only and locks a match inside five minutes", () => 
     mode: "month",
   }, {}, now);
   assert.match(keyboardHtml, /data-tab="live"/);
-  assert.match(keyboardHtml, /🥈 Серебро/);
+  assert.match(keyboardHtml, /class="tier-icon tier-silver"/);
+  assert.match(keyboardHtml, /aria-label="Класс: серебро"/);
+  assert.doesNotMatch(keyboardHtml, /class="card[^"]*tier-/);
   const diagnosticHtml = renderApp({
     status: "ready",
     tab: "live",

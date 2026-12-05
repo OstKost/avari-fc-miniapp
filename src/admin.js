@@ -8,14 +8,6 @@ export const SEND_LIMIT = 4096;
 
 export const TIER_RANK = { bronze: 1, silver: 2, gold: 3, platinum: 4, diamond: 5 };
 
-export const TIER_LABEL = {
-  bronze: "🥉 Бронза",
-  silver: "🥈 Серебро",
-  gold: "🥇 Золото",
-  platinum: "💠 Платина",
-  diamond: "💎 Бриллиант",
-};
-
 export function isOwner(userId) {
   return Number(userId) === OWNER_ID;
 }
