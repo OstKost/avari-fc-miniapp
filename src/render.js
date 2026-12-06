@@ -177,7 +177,7 @@ function renderHome(state, manifest, now) {
       </a>
       <div class="actions">
         <button class="btn btn-ghost" type="button" data-action="share" data-id="${esc(match.id)}">Поделиться</button>
-        <button class="btn btn-ghost" type="button" data-action="ics-one" data-id="${esc(match.id)}">В календарь</button>
+        <button class="btn btn-ghost" type="button" data-action="ics-one" data-id="${esc(match.id)}">Скачать .ics</button>
         <button class="btn btn-primary wide" type="button" data-action="channel">Открыть канал</button>
       </div>
     </article>`;
@@ -200,7 +200,7 @@ function renderHome(state, manifest, now) {
     : "";
   return `<p class="lede">Канал про «Арсенал», «Барселону», «Реал», «Галатасарай», «Ростов», «ПСЖ» и сборные Испании и Франции. Новости с источником и live по матчам избранных команд. Время — МСК.</p>
     ${hero}
-    <button class="btn btn-ghost wide gap" type="button" data-action="ics-filter" ${upcomingCount ? "" : "disabled"}>Предстоящие выбранных команд (.ics)</button>
+    <button class="btn btn-ghost wide gap" type="button" data-action="ics-filter" ${upcomingCount ? "" : "disabled"}>Скачать .ics</button>
     ${restToday.length ? `<h2 class="section-title">Ещё сегодня</h2>${restToday.map((match) => matchCard(match, manifest, now, state)).join("")}` : ""}
     ${later.length ? `<h2 class="section-title">Дальше</h2>${later.map((match) => matchCard(match, manifest, now, state)).join("")}` : ""}
     ${favBlock}`;
@@ -393,7 +393,7 @@ function renderMatch(state, manifest, now) {
       </div>
       <div class="actions">
         <button class="btn btn-ghost" type="button" data-action="share" data-id="${esc(match.id)}">Поделиться</button>
-        <button class="btn btn-primary" type="button" data-action="ics-one" data-id="${esc(match.id)}">В календарь</button>
+        <button class="btn btn-primary" type="button" data-action="ics-one" data-id="${esc(match.id)}">Скачать .ics</button>
       </div>
     </article>`;
 }

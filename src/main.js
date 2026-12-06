@@ -1,7 +1,7 @@
 import "./style.css";
 import manifest from "./crest-manifest.json";
 import { adminAccess, canSendData, isLiveLocked, liveOptInPayload, parseAdminParam } from "./admin.js";
-import { buildCalendar, downloadText, fileSlug } from "./ics.js";
+import { buildCalendar, matchCalendarName, saveCalendarFile, selectionCalendarName } from "./ics.js";
 import { renderApp, shiftMonth, updateCountdowns } from "./render.js";
 import { applyFilter, compareMatches, featuredMatch, isOnCalendarList, loadSchedule, moscowParts } from "./schedule.js";
 import { loadPrefs, savePrefs, syncCloudPrefs } from "./storage.js";
@@ -125,7 +125,7 @@ function upcomingFor(matches) {
 
 function saveMatches(matches, filename) {
   if (matches.length === 0) return;
-  downloadText(filename, buildCalendar(matches));
+  saveCalendarFile({ filename, content: buildCalendar(matches) });
   haptic("medium");
 }
 
@@ -134,15 +134,15 @@ function mainSpec() {
   if (state.view?.type === "match") {
     const match = state.matches.find((item) => item.id === state.view.id);
     if (!match) return null;
-    return { text: "В календарь", run: () => saveMatches([match], `avarifc-${fileSlug(match)}.ics`) };
+    return { text: "Скачать .ics", run: () => saveMatches([match], matchCalendarName(match)) };
   }
   if (state.view?.type === "team") {
     const teamId = state.view.id;
     return {
-      text: "Матчи команды",
+      text: "Скачать .ics",
       run: () => {
         const matches = upcomingFor(state.matches.filter((match) => teamBySheetName(match.team)?.id === teamId));
-        saveMatches(matches, `avarifc-${teamId}.ics`);
+        saveMatches(matches, selectionCalendarName([teamId], allTeams));
       },
     };
   }
@@ -153,7 +153,7 @@ function mainSpec() {
     return { text: "Открыть канал", run: () => openChannel() };
   }
   if (!state.view && state.tab === "calendar") {
-    return { text: "Скачать .ics", run: () => saveMatches(upcomingFor(applyFilter(state.matches, state.filter)), "avarifc-upcoming.ics") };
+    return { text: "Скачать .ics", run: () => saveMatches(upcomingFor(applyFilter(state.matches, state.filter)), selectionCalendarName(state.filter, allTeams)) };
   }
   return null;
 }
@@ -256,17 +256,17 @@ app.addEventListener("click", (event) => {
   if (action === "ics-one") {
     const match = state.matches.find((item) => item.id === el.dataset.id);
     if (!match) return;
-    saveMatches([match], `avarifc-${fileSlug(match)}.ics`);
+    saveMatches([match], matchCalendarName(match));
     return;
   }
   if (action === "ics-filter") {
-    saveMatches(upcomingFor(applyFilter(state.matches, state.filter)), "avarifc-upcoming.ics");
+    saveMatches(upcomingFor(applyFilter(state.matches, state.filter)), selectionCalendarName(state.filter, allTeams));
     return;
   }
   if (action === "ics-team") {
     const teamId = el.dataset.team;
     const matches = upcomingFor(state.matches.filter((match) => teamBySheetName(match.team)?.id === teamId));
-    saveMatches(matches, `avarifc-${teamId}.ics`);
+    saveMatches(matches, selectionCalendarName([teamId], allTeams));
     return;
   }
   if (action === "retry") {

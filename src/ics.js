@@ -38,6 +38,13 @@ function utcStamp(ms) {
   return `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}T${pad(date.getUTCHours())}${pad(date.getUTCMinutes())}${pad(date.getUTCSeconds())}Z`;
 }
 
+function nextDateStamp(date) {
+  const [year, month, day] = date.split("-").map(Number);
+  const next = new Date(Date.UTC(year, month - 1, day + 1));
+  const pad = (value) => String(value).padStart(2, "0");
+  return `${next.getUTCFullYear()}${pad(next.getUTCMonth() + 1)}${pad(next.getUTCDate())}`;
+}
+
 function moscowStamp(date, time) {
   const [year, month, day] = date.split("-");
   const [hours, minutes] = time.split(":");
@@ -78,6 +85,7 @@ export function eventLines(match, now = Date.now()) {
   } else {
     const compact = match.date.replaceAll("-", "");
     lines.push(`DTSTART;VALUE=DATE:${compact}`);
+    lines.push(`DTEND;VALUE=DATE:${nextDateStamp(match.date)}`);
   }
   lines.push(`SUMMARY:${escapeText(title)}`);
   lines.push(`LOCATION:${escapeText(match.venue)}`);
@@ -123,16 +131,81 @@ export function fileSlug(match) {
   return `${team}-${opponent}-${match.date}`.replace(/[^a-z0-9а-яё._-]+/gi, "");
 }
 
-export function downloadText(filename, content) {
-  const blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
+export function matchCalendarName(match) {
+  const slug = String(match.id || fileSlug(match)).replace(/[^a-z0-9._-]+/gi, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+  return `avari-fc-${slug}.ics`;
+}
+
+export function selectionCalendarName(teamIds, allIds) {
+  const selected = [...new Set(teamIds)].sort();
+  const all = [...allIds].sort();
+  if (selected.length === all.length && all.every((id, index) => id === selected[index])) return "avari-fc-all.ics";
+  if (selected.length === 1) return `avari-fc-${selected[0]}.ics`;
+  return `avari-fc-${selected.join("+")}.ics`;
+}
+
+export function calendarPath(filename) {
+  const base = import.meta.env?.BASE_URL || "/";
+  const prefix = base.endsWith("/") ? base : `${base}/`;
+  return `${prefix}calendars/${filename}`;
+}
+
+function absoluteCalendarUrl(filename) {
+  const path = calendarPath(filename);
+  if (typeof location === "undefined" || !location.origin) return path;
+  return new URL(path, location.origin).href;
+}
+
+function versionAtLeast(tg, version) {
+  try {
+    if (typeof tg.isVersionAtLeast !== "function") return false;
+    return Boolean(tg.isVersionAtLeast(version));
+  } catch {
+    return false;
+  }
+}
+
+function anchorDownload(href, filename, revoke) {
   const link = document.createElement("a");
-  link.href = url;
+  link.href = href;
   link.download = filename;
   document.body.appendChild(link);
   link.click();
   link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  if (revoke) setTimeout(() => URL.revokeObjectURL(href), 1500);
+}
+
+export function downloadText(filename, content) {
+  const blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
+  anchorDownload(URL.createObjectURL(blob), filename, true);
+}
+
+export function saveCalendarFile({ filename, content }) {
+  const tg = typeof window !== "undefined" ? window.Telegram?.WebApp : null;
+  const url = absoluteCalendarUrl(filename);
+  const https = typeof url === "string" && url.startsWith("https://");
+  if (https && tg && typeof tg.downloadFile === "function" && versionAtLeast(tg, "8.0")) {
+    try {
+      tg.downloadFile({ url, file_name: filename });
+      return "downloadFile";
+    } catch {
+      /* older or desktop clients reject the call */
+    }
+  }
+  if (https && tg && typeof tg.openLink === "function" && versionAtLeast(tg, "6.1")) {
+    try {
+      tg.openLink(url);
+      return "openLink";
+    } catch {
+      /* fall through to a normal download */
+    }
+  }
+  if (url.startsWith("http://") || https) {
+    anchorDownload(url, filename, false);
+    return "anchor";
+  }
+  downloadText(filename, content);
+  return "blob";
 }
 
 export function shareText(match) {
