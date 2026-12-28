@@ -73,6 +73,25 @@ test("json export may start with a non-json line", () => {
   assert.equal(matches[0].venue, "дома");
 });
 
+test("unknown kickoff time becomes an empty time", () => {
+  const csv = [
+    "Дата,Время МСК,Команда,Соперник,Турнир,Дома/в гостях,Статус,Источник,Проверено,Live,ID",
+    "17.01.2027,unknown,Барселона,Эльче,Ла Лига,дома,назначен,https://example.com,28.12.2026,нет,fixture:barcelona:2027-01-17:elche",
+  ].join("\n");
+  const matches = convertText(csv);
+  assert.equal(matches[0].time_msk, "");
+});
+
+test("neutral venue is accepted", () => {
+  const csv = [
+    "Дата,Время МСК,Команда,Соперник,Турнир,Дома/в гостях,Статус,Источник,Проверено,Live,ID",
+    "02.02.2027,22:00,Барселона,Атлетико,Суперкубок Испании,нейтральное поле,назначен,https://example.com,28.12.2026,нет,fixture:barcelona:2027-02-02:atletico",
+  ].join("\n");
+  const matches = convertText(csv);
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].venue, "нейтральное поле");
+});
+
 test("helpers", () => {
   assert.equal(firstUrl("см. https://fc-rostov.ru/matches/6280/lineups (линия)"), "https://fc-rostov.ru/matches/6280/lineups");
   assert.equal(resultFromStatus("назначен"), undefined);

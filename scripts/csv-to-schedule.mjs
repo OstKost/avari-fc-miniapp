@@ -81,7 +81,7 @@ export function toIsoDate(value) {
 
 export function toTime(value) {
   const raw = String(value ?? "").trim();
-  if (!raw) return "";
+  if (!raw || /^(unknown|неизвестно|тбд|tbd)$/i.test(raw)) return "";
   const match = raw.match(/^(\d{1,2}):(\d{2})$/);
   if (!match) return null;
   return `${match[1].padStart(2, "0")}:${match[2]}`;
@@ -129,8 +129,8 @@ export function rowsToMatches(table) {
     if (time === null) {
       throw new Error(`Строка ${line}: время «${cell(row, index, COLUMNS.time)}» не похоже на ЧЧ:ММ`);
     }
-    if (venue !== "дома" && venue !== "в гостях") {
-      throw new Error(`Строка ${line}: место должно быть «дома» или «в гостях»`);
+    if (!["дома", "в гостях", "нейтральное поле"].includes(venue)) {
+      throw new Error(`Строка ${line}: место должно быть «дома», «в гостях» или «нейтральное поле»`);
     }
     const match = {
       id: id || `fixture:${team}:${date}:${opponent}`,

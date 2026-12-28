@@ -55,8 +55,9 @@
     "opponent": "Крылья Советов",
     "tournament": "РПЛ, тур 15",
     "venue": "дома",
-    "status": "назначен (19:30 МСК, fc-rostov.ru)",
-    "source_url": "https://fc-rostov.ru/matches/6280/lineups"
+    "status": "завершён: Ростов 3–0 Крылья Советов (FT)",
+    "source_url": "https://ria.ru/20261120/rostov-2133046697.html",
+    "result": "Ростов 3–0 Крылья Советов"
   },
   {
     "id": "fixture:galatasaray:2026-11-21:samsunspor",
@@ -66,8 +67,9 @@
     "opponent": "Самсунспор",
     "tournament": "Суперлига Турции",
     "venue": "дома",
-    "status": "назначен (16:00 по TFF, 12-й тур; стадион: Başakşehir Fatih Terim вместо RAMS Park)",
-    "source_url": "https://www.tff.org/default.aspx?pageID=600"
+    "status": "завершён: Галатасарай 2–1 Самсунспор (FT)",
+    "source_url": "https://www.tff.org/Default.aspx?macId=317889&pageID=528",
+    "result": "Галатасарай 2–1 Самсунспор"
   },
   {
     "id": "fixture:psg:2026-11-21:nice",
@@ -77,8 +79,9 @@
     "opponent": "Ницца",
     "tournament": "Ligue 1, тур 11",
     "venue": "в гостях",
-    "status": "назначен",
-    "source_url": "https://www.psg.fr/content/nice-paris-le-2111-a-17h15-psg-programmation-calendrier-ligue-1-2026-2027"
+    "status": "завершён: Ницца 2–3 ПСЖ (FT)",
+    "source_url": "https://www.psg.fr/en/content/paris-earn-dominant-win-over-nice-match-report-ogc-nice-v-paris-saint-germain-ligue-1-20262027",
+    "result": "Ницца 2–3 ПСЖ"
   },
   {
     "id": "fixture:arsenal:2026-11-21:newcastle",
@@ -88,8 +91,9 @@
     "opponent": "Ньюкасл",
     "tournament": "АПЛ",
     "venue": "в гостях",
-    "status": "назначен",
-    "source_url": "https://www.arsenal.com/news/two-premier-league-games-rearranged-in-november-aBNSs4T0sSAI"
+    "status": "завершён: Ньюкасл 2–2 Арсенал (FT)",
+    "source_url": "https://www.arsenal.com/news/report-newcastle-united-2-2-arsenal-aYrA33Z7yfW4",
+    "result": "Ньюкасл 2–2 Арсенал"
   },
   {
     "id": "fixture:real_madrid:2026-11-21:celta",
@@ -99,8 +103,9 @@
     "opponent": "Сельта",
     "tournament": "Ла Лига",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-real-madrid-celta-se-jugara-el-sabado-21-de-noviembre-a-las-21-00-horas-21-10-2026"
+    "status": "завершён: Реал Мадрид 2–1 Сельта (FT)",
+    "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/cronica-real-madrid-celta-j13-liga-21-11-2026",
+    "result": "Реал Мадрид 2–1 Сельта"
   },
   {
     "id": "fixture:barcelona:2026-11-22:villarreal",
@@ -110,8 +115,9 @@
     "opponent": "Вильярреал",
     "tournament": "Ла Лига",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://www.cope.es/programas/tiempo-de-juego/noticias/laliga-oficiales-horarios-13a-jornada-derbi-sevillano-pizjuan-jugara-20261021_3460162.html"
+    "status": "завершён: Барселона 3–2 Вильярреал (FT)",
+    "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4612696/barca-3-2-villarreal-heroic-reaction",
+    "result": "Барселона 3–2 Вильярреал"
   },
   {
     "id": "fixture:galatasaray:2026-11-24:aston-villa",
@@ -121,8 +127,9 @@
     "opponent": "Астон Вилла",
     "tournament": "Лига чемпионов",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://www.galatasaray.org/haber/futbol/sampiyonlar-ligi/sampiyonlar-ligi-fiksturumuz-belli-oldu/60836"
+    "status": "завершён: Галатасарай 1–0 Астон Вилла (FT)",
+    "source_url": "https://www.uefa.com/uefachampionsleague/news/02ab-222684fc8e44-2b1a32c90a7a-1000--champions-league-round-up-real-madrid-stay-perfect-galat/",
+    "result": "Галатасарай 1–0 Астон Вилла"
   },
   {
     "id": "fixture:arsenal:2026-11-24:dortmund",
@@ -132,8 +139,9 @@
     "opponent": "Боруссия Дортмунд",
     "tournament": "Лига чемпионов",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://help.arsenal.com/support/solutions/articles/101000593887-champions-league-group-phase"
+    "status": "завершён: Арсенал 1–1 Боруссия Дортмунд (FT)",
+    "source_url": "https://www.uefa.com/uefachampionsleague/news/02ab-222684fc8e44-2b1a32c90a7a-1000--champions-league-round-up-real-madrid-stay-perfect-galat/",
+    "result": "Арсенал 1–1 Боруссия Дортмунд"
   },
   {
     "id": "fixture:real_madrid:2026-11-24:psv",
@@ -143,8 +151,9 @@
     "opponent": "ПСВ",
     "tournament": "Лига чемпионов",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/calendarios-del-real-madrid-en-la-primera-fase-de-la-champions-2026-27-29-08-2026"
+    "status": "завершён: Реал Мадрид 5–1 ПСВ (FT)",
+    "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-la-quinta-jornada-de-la-champions-24-11-2026",
+    "result": "Реал Мадрид 5–1 ПСВ"
   },
   {
     "id": "fixture:rostov:2026-11-25:lokomotiv",
@@ -154,8 +163,9 @@
     "opponent": "Локомотив",
     "tournament": "Кубок России, Путь РПЛ, тур 6",
     "venue": "в гостях",
-    "status": "назначен",
-    "source_url": "https://matchtv.ru/football/russian-cup/552665710-lokomotiv-rostov-24-11-2026"
+    "status": "завершён: Локомотив 0–2 Ростов (FT)",
+    "source_url": "https://ria.ru/20261125/rostov-2133991212.html",
+    "result": "Локомотив 0–2 Ростов"
   },
   {
     "id": "fixture:barcelona:2026-11-25:sabah",
@@ -165,8 +175,9 @@
     "opponent": "Сабах",
     "tournament": "Лига чемпионов",
     "venue": "в гостях",
-    "status": "назначен",
-    "source_url": "https://www.fcbarcelona.com/en/football/equipe-premiere/calendrier"
+    "status": "завершён: Сабах 1–4 Барселона (FT)",
+    "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+    "result": "Сабах 1–4 Барселона"
   },
   {
     "id": "fixture:psg:2026-11-25:roma",
@@ -176,8 +187,9 @@
     "opponent": "Рома",
     "tournament": "Лига чемпионов, тур 5",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://www.psg.fr/en/mens-football/fixtures/season/2026-2027"
+    "status": "завершён: ПСЖ 2–2 Рома (FT)",
+    "source_url": "https://www.psg.fr/en/mens-football/fixtures/season/2026-2027",
+    "result": "ПСЖ 2–2 Рома"
   },
   {
     "id": "fixture:psg:2026-11-28:lorient",
@@ -187,8 +199,9 @@
     "opponent": "Лорьян",
     "tournament": "Ligue 1, тур 12",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://www.psg.fr/content/paris-lorient-le-2811-a-20h45-psg-programmation-calendrier-ligue-1-2026-2027"
+    "status": "завершён: ПСЖ 2–0 Лорьян (FT)",
+    "source_url": "https://www.psg.fr/en/content/tombeur-de-lorient-paris-conforte-sa-place-de-leader-de-ligue-1-compte-rendu-paris-saint-germain-fc-lorient-ligue-1-26-27",
+    "result": "ПСЖ 2–0 Лорьян"
   },
   {
     "id": "fixture:real_madrid:2026-11-28:alaves",
@@ -198,8 +211,9 @@
     "opponent": "Алавес",
     "tournament": "Ла Лига",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-real-madrid-alaves-se-jugara-el-sabado-28-de-noviembre-a-las-21-00-h-06-11-2026"
+    "status": "завершён: Реал Мадрид 1–2 Алавес (FT)",
+    "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/cronica-real-madrid-alaves-j14-liga-28-11-2026",
+    "result": "Реал Мадрид 1–2 Алавес"
   },
   {
     "id": "fixture:rostov:2026-11-29:krasnodar",
@@ -209,8 +223,9 @@
     "opponent": "Краснодар",
     "tournament": "РПЛ, тур 16",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://fc-rostov.ru/matches"
+    "status": "завершён: Ростов 1–1 Краснодар (FT)",
+    "source_url": "https://fc-rostov.ru/matches",
+    "result": "Ростов 1–1 Краснодар"
   },
   {
     "id": "fixture:barcelona:2026-11-29:deportivo",
@@ -220,8 +235,9 @@
     "opponent": "Депортиво",
     "tournament": "Ла Лига",
     "venue": "в гостях",
-    "status": "назначен",
-    "source_url": "https://www.laliga.com/noticias/horarios-de-la-decimocuarta-jornada-de-laliga-ea-sports-2026-27"
+    "status": "завершён: Депортиво 1–5 Барселона (FT)",
+    "source_url": "https://www.laliga.com/noticias/horarios-de-la-decimocuarta-jornada-de-laliga-ea-sports-2026-27",
+    "result": "Депортиво 1–5 Барселона"
   },
   {
     "id": "fixture:arsenal:2026-11-29:manchester-city",
@@ -231,8 +247,9 @@
     "opponent": "Манчестер Сити",
     "tournament": "АПЛ",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://www.arsenal.com/news/two-premier-league-games-rearranged-in-november-aBNSs4T0sSAI"
+    "status": "завершён: Арсенал 2–2 Манчестер Сити (FT)",
+    "source_url": "https://www.arsenal.com/news/two-premier-league-games-rearranged-in-november-aBNSs4T0sSAI",
+    "result": "Арсенал 2–2 Манчестер Сити"
   },
   {
     "id": "fixture:galatasaray:2026-11-30:besiktas",
@@ -242,8 +259,9 @@
     "opponent": "Бешикташ",
     "tournament": "Суперлига Турции",
     "venue": "в гостях",
-    "status": "назначен (21:00 по программе TFF 7–16 тур)",
-    "source_url": "https://www.aksiyon.com.tr/super-lig-de-7-16-hafta-programi-aciklandi-derbi-tarihlerinde-degisiklik-355199"
+    "status": "завершён: Бешикташ 1–1 Галатасарай (FT)",
+    "source_url": "https://www.bjk.com.tr/tr/mac_merkezi/canli/25524",
+    "result": "Бешикташ 1–1 Галатасарай"
   },
   {
     "id": "fixture:real_madrid:2026-12-02:real-sociedad",
@@ -253,8 +271,9 @@
     "opponent": "Реал Сосьедад",
     "tournament": "Ла Лига, тур 23",
     "venue": "в гостях",
-    "status": "назначен",
-    "source_url": "https://www.realmadrid.com/es-ES/news/football/first-team/latest-news/los-proximos-partidos-del-real-madrid-12-01-2026"
+    "status": "завершён: Реал Сосьедад 0–4 Реал Мадрид (FT)",
+    "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-calendario-del-real-madrid-hasta-navidad-11-11-2026",
+    "result": "Реал Сосьедад 0–4 Реал Мадрид"
   },
   {
     "id": "fixture:arsenal:2026-12-02:brentford",
@@ -264,8 +283,9 @@
     "opponent": "Брентфорд",
     "tournament": "АПЛ",
     "venue": "в гостях",
-    "status": "назначен",
-    "source_url": "https://www.arsenal.com/news/four-premier-league-games-in-december-rearranged-aEZa13B0GnMw"
+    "status": "завершён: Брентфорд 1–1 Арсенал (FT)",
+    "source_url": "https://www.arsenal.com/news/four-premier-league-games-in-december-rearranged-aEZa13B0GnMw",
+    "result": "Брентфорд 1–1 Арсенал"
   },
   {
     "id": "fixture:barcelona:2026-12-02:atletico",
@@ -275,8 +295,9 @@
     "opponent": "Атлетико",
     "tournament": "Ла Лига, тур 23",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://www.fcbarcelona.com/en/football/equipe-premiere/calendrier"
+    "status": "завершён: Барселона 2–1 Атлетико (FT)",
+    "source_url": "https://www.fcbarcelona.com/en/football/equipe-premiere/calendrier",
+    "result": "Барселона 2–1 Атлетико"
   },
   {
     "id": "fixture:galatasaray:2026-12-04:rizespor",
@@ -286,8 +307,9 @@
     "opponent": "Ризеспор",
     "tournament": "Суперлига Турции",
     "venue": "дома",
-    "status": "назначен (20:00 по программе TFF 7–16 тур)",
-    "source_url": "https://tasinmazhaber.com/super-lig-7-16-hafta-mac-programi-aciklandi-derbilerin-tarihleri-ve-saatleri-belli-oldu/"
+    "status": "завершён: Галатасарай 3–2 Ризеспор (FT)",
+    "source_url": "https://www.galatasaray.org/haber/futbol/biletler/caykur-rizespor-maci-biletleri-satisa-cikti/61517",
+    "result": "Галатасарай 3–2 Ризеспор"
   },
   {
     "id": "fixture:psg:2026-12-04:toulouse",
@@ -297,8 +319,21 @@
     "opponent": "Тулуза",
     "tournament": "Ligue 1, тур 13",
     "venue": "в гостях",
-    "status": "назначен",
-    "source_url": "https://www.toulousefc.com/play/blog/2026/10/la-programmation-pour-tefece-psg-est-connue"
+    "status": "завершён: Тулуза 0–2 ПСЖ (FT)",
+    "source_url": "https://www.psg.fr/en/matches/mens-football/20262027/toulouse-vs-paris-2026-12-05",
+    "result": "Тулуза 0–2 ПСЖ"
+  },
+  {
+    "id": "fixture:barcelona:2026-12-05:celta",
+    "date": "2026-12-05",
+    "time_msk": "23:00",
+    "team": "Барселона",
+    "opponent": "Селта",
+    "tournament": "Ла Лига",
+    "venue": "дома",
+    "status": "завершён: Барселона 4–1 Селта (FT)",
+    "source_url": "https://www.fcbarcelona.com/en/football/equipe-premiere/calendrier",
+    "result": "Барселона 4–1 Селта"
   },
   {
     "id": "fixture:rostov:2026-12-06:fakel",
@@ -308,8 +343,21 @@
     "opponent": "Факел",
     "tournament": "РПЛ, тур 17",
     "venue": "в гостях",
-    "status": "назначен",
-    "source_url": "https://www.sport-express.net/football/rfpl/news/rpl-opublikovala-raspisanie-chempionata-do-konca-goda-2448102/"
+    "status": "завершён: Факел 2–2 Ростов (FT)",
+    "source_url": "https://fakelfc.ru/news/view/10427-bilety-20261127-f63d6d662af0",
+    "result": "Факел 2–2 Ростов"
+  },
+  {
+    "id": "fixture:real_madrid:2026-12-06:athletic",
+    "date": "2026-12-06",
+    "time_msk": "18:15",
+    "team": "Реал Мадрид",
+    "opponent": "Атлетик",
+    "tournament": "Ла Лига",
+    "venue": "в гостях",
+    "status": "завершён: Атлетик 1–1 Реал Мадрид (FT)",
+    "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-athletic-club-real-madrid-se-jugara-el-domingo-6-de-diciembre-a-las-16-15-h-15-11-2026",
+    "result": "Атлетик 1–1 Реал Мадрид"
   },
   {
     "id": "fixture:arsenal:2026-12-06:tottenham",
@@ -319,30 +367,9 @@
     "opponent": "Тоттенхэм",
     "tournament": "АПЛ",
     "venue": "в гостях",
-    "status": "назначен",
-    "source_url": "https://www.arsenal.com/news/four-premier-league-games-in-december-rearranged-aEZa13B0GnMw"
-  },
-  {
-    "id": "fixture:barcelona:2026-12-06:celta",
-    "date": "2026-12-06",
-    "time_msk": "",
-    "team": "Барселона",
-    "opponent": "Сельта",
-    "tournament": "Ла Лига",
-    "venue": "дома",
-    "status": "предварительно, время не назначено",
-    "source_url": "https://www.fcbarcelona.com/en/football/equipe-premiere/calendrier"
-  },
-  {
-    "id": "fixture:real_madrid:2026-12-06:athletic",
-    "date": "2026-12-06",
-    "time_msk": "",
-    "team": "Реал Мадрид",
-    "opponent": "Атлетик",
-    "tournament": "Ла Лига",
-    "venue": "в гостях",
-    "status": "предварительно, время не назначено (окно 5–6 декабря)",
-    "source_url": "https://www.realmadrid.com/es-ES/news/football/first-team/latest-news/los-proximos-partidos-del-real-madrid-12-01-2026"
+    "status": "завершён: Тоттенхэм 1–1 Арсенал (FT)",
+    "source_url": "https://www.arsenal.com/news/four-premier-league-games-in-december-rearranged-aEZa13B0GnMw",
+    "result": "Тоттенхэм 1–1 Арсенал"
   },
   {
     "id": "fixture:barcelona:2026-12-08:manchester-city",
@@ -352,8 +379,9 @@
     "opponent": "Манчестер Сити",
     "tournament": "Лига чемпионов",
     "venue": "дома",
-    "status": "назначен",
-    "source_url": "https://www.fcbarcelona.com/en/football/equipe-premiere/calendrier"
+    "status": "завершён: Барселона 2–1 Манчестер Сити (FT)",
+    "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4620669/fc-barcelona-2-1-manchester-city-table-toppers",
+    "result": "Барселона 2–1 Манчестер Сити"
   },
   {
     "id": "fixture:galatasaray:2026-12-08:aek",
@@ -363,8 +391,9 @@
     "opponent": "АЕК",
     "tournament": "Лига чемпионов",
     "venue": "в гостях",
-    "status": "назначен",
-    "source_url": "https://www.galatasaray.org/haber/futbol/sampiyonlar-ligi/sampiyonlar-ligi-fiksturumuz-belli-oldu/60836"
+    "status": "завершён: АЕК 3–3 Галатасарай (FT)",
+    "source_url": "https://www.galatasaray.org/haber/futbol/sampiyonlar-ligi/aek-3-3-galatasaray/61586",
+    "result": "АЕК 3–3 Галатасарай"
   },
   {
     "id": "fixture:psg:2026-12-08:aston-villa",
@@ -374,7 +403,684 @@
     "opponent": "Астон Вилла",
     "tournament": "Лига чемпионов, тур 6",
     "venue": "в гостях",
-    "status": "назначен (21:00 Париж = 23:00 МСК, psg.fr)",
-    "source_url": "https://www.psg.fr/en/matches/mens-football/20262027/aston-villa-vs-paris-2026-12-08"
+    "status": "завершён: Астон Вилла 1–1 ПСЖ (FT)",
+    "source_url": "https://www.psg.fr/en/matches/mens-football/20262027/aston-villa-vs-paris-2026-12-08",
+    "result": "Астон Вилла 1–1 ПСЖ"
+  },
+  {
+    "id": "fixture:arsenal:2026-12-09:real-madrid",
+    "date": "2026-12-09",
+    "time_msk": "23:00",
+    "team": "Арсенал",
+    "opponent": "Реал Мадрид",
+    "tournament": "Лига чемпионов, тур 6",
+    "venue": "дома",
+    "status": "завершён: Арсенал 2–4 Реал Мадрид (FT)",
+    "source_url": "https://www.arsenal.com/news/report-arsenal-2-4-real-madrid-axYRH7U4gQti",
+    "result": "Арсенал 2–4 Реал Мадрид"
+  },
+  {
+    "id": "fixture:real_madrid:2026-12-09:arsenal",
+    "date": "2026-12-09",
+    "time_msk": "23:00",
+    "team": "Реал Мадрид",
+    "opponent": "Арсенал",
+    "tournament": "Лига чемпионов, тур 6",
+    "venue": "в гостях",
+    "status": "ДУБЛЬ — не учитывать: тот же матч, что fixture:arsenal:2026-12-09:real-madrid (хозяин Арсенал по UEFA)",
+    "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/el-calendario-del-real-madrid-hasta-navidad-11-11-2026"
+  },
+  {
+    "id": "fixture:galatasaray:2026-12-12:eyupspor",
+    "date": "2026-12-12",
+    "time_msk": "19:00",
+    "team": "Галатасарай",
+    "opponent": "Эйюпспор",
+    "tournament": "Суперлига Турции, тур 15",
+    "venue": "в гостях",
+    "status": "завершён: Эйюпспор 0–4 Галатасарай (FT)",
+    "source_url": "https://www.galatasaray.org/haber/futbol/eyupspor-0-4-galatasaray/61620",
+    "result": "Эйюпспор 0–4 Галатасарай"
+  },
+  {
+    "id": "fixture:psg:2026-12-12:paris-fc",
+    "date": "2026-12-12",
+    "time_msk": "19:15",
+    "team": "ПСЖ",
+    "opponent": "Paris FC",
+    "tournament": "Ligue 1, тур 14",
+    "venue": "дома",
+    "status": "завершён: ПСЖ 2–0 Paris FC (FT)",
+    "source_url": "https://www.psg.fr/matchs/football-masculin/20262027/paris-vs-pfc-2026-12-12",
+    "result": "ПСЖ 2–0 Paris FC"
+  },
+  {
+    "id": "fixture:barcelona:2026-12-12:malaga",
+    "date": "2026-12-12",
+    "time_msk": "20:30",
+    "team": "Барселона",
+    "opponent": "Малага",
+    "tournament": "Ла Лига, тур 16",
+    "venue": "в гостях",
+    "status": "завершён: Малага 0–6 Барселона (FT)",
+    "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4622784/malaga-0-6-fc-barcelona-six-of-the-best",
+    "result": "Малага 0–6 Барселона"
+  },
+  {
+    "id": "fixture:arsenal:2026-12-13:bournemouth",
+    "date": "2026-12-13",
+    "time_msk": "17:00",
+    "team": "Арсенал",
+    "opponent": "Борнмут",
+    "tournament": "АПЛ",
+    "venue": "дома",
+    "status": "завершён: Арсенал 4–1 Борнмут (FT)",
+    "source_url": "https://www.arsenal.com/news/report-arsenal-4-1-bournemouth-afOWp7m3vzua",
+    "result": "Арсенал 4–1 Борнмут"
+  },
+  {
+    "id": "fixture:real_madrid:2026-12-13:osasuna",
+    "date": "2026-12-13",
+    "time_msk": "23:00",
+    "team": "Реал Мадрид",
+    "opponent": "Осасуна",
+    "tournament": "Ла Лига, тур 16",
+    "venue": "дома",
+    "status": "завершён: Реал Мадрид 5–0 Осасуна (FT)",
+    "source_url": "https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/cronicas/cronica-real-madrid-osasuna-j16-liga-13-12-2026",
+    "result": "Реал Мадрид 5–0 Осасуна"
+  },
+  {
+    "id": "fixture:barcelona:2026-12-15:zaragoza",
+    "date": "2026-12-15",
+    "time_msk": "23:00",
+    "team": "Барселона",
+    "opponent": "Сарагоса",
+    "tournament": "Кубок Испании, 1/16 финала",
+    "venue": "в гостях",
+    "status": "завершён: Сарагоса 0–3 Барселона (FT)",
+    "source_url": "https://www.fcbarcelona.com/en/news/4624414/real-zaragoza-0-3-fc-barcelona-into-the-last-16",
+    "result": "Сарагоса 0–3 Барселона"
+  },
+  {
+    "id": "fixture:psg:2026-12-16:tbd",
+    "date": "2026-12-16",
+    "time_msk": "19:00",
+    "team": "ПСЖ",
+    "opponent": "Мамелоди Сандаунз",
+    "tournament": "Межконтинентальный кубок ФИФА, финал",
+    "venue": "нейтральное поле",
+    "status": "завершён: ПСЖ 2–0 Мамелоди Сандаунз (FT)",
+    "source_url": "https://www.psg.fr/en/matches/mens-football/2026/paris-vs-sundowns-2026-12-16",
+    "result": "ПСЖ 2–0 Мамелоди Сандаунз"
+  },
+  {
+    "id": "fixture:real_madrid:2026-12-17:avila",
+    "date": "2026-12-17",
+    "time_msk": "23:00",
+    "team": "Реал Мадрид",
+    "opponent": "Реал Авила",
+    "tournament": "Кубок Испании, 1/16 финала",
+    "venue": "в гостях",
+    "status": "завершён: Реал Авила 1–3 Реал Мадрид (FT)",
+    "source_url": "https://www.realmadrid.com/en-US/news/football/first-team/reports/cronica-avila-real-madrid-dieciseisavos-de-final-copa-del-rey-17-12-2026",
+    "result": "Реал Авила 1–3 Реал Мадрид"
+  },
+  {
+    "id": "fixture:galatasaray:2026-12-19:alanyaspor",
+    "date": "2026-12-19",
+    "time_msk": "19:00",
+    "team": "Галатасарай",
+    "opponent": "Аланьяспор",
+    "tournament": "Суперлига Турции, тур 16",
+    "venue": "дома",
+    "status": "завершён: Галатасарай 1–1 Аланьяспор (FT)",
+    "source_url": "https://www.galatasaray.org/haber/futbol/galatasaray-1-1-corendon-alanyaspor/61675",
+    "result": "Галатасарай 1–1 Аланьяспор"
+  },
+  {
+    "id": "fixture:barcelona:2026-12-19:real-sociedad",
+    "date": "2026-12-19",
+    "time_msk": "23:00",
+    "team": "Барселона",
+    "opponent": "Реал Сосьедад",
+    "tournament": "Ла Лига, тур 17",
+    "venue": "дома",
+    "status": "завершён: Барселона 3–0 Реал Сосьедад (FT)",
+    "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4626254/fc-barcelona-3-0-real-sociedad-winning-end-to-2026",
+    "result": "Барселона 3–0 Реал Сосьедад"
+  },
+  {
+    "id": "fixture:psg:2026-12-19:saint-pierre-milizac",
+    "date": "2026-12-19",
+    "time_msk": "23:00",
+    "team": "ПСЖ",
+    "opponent": "Сен-Пьер Милизак",
+    "tournament": "Кубок Франции, 1/32 финала",
+    "venue": "в гостях",
+    "status": "завершён: Сен-Пьер Милизак 0–6 ПСЖ (FT)",
+    "source_url": "https://www.psg.fr/content/paris-en-16es-en-fete-et-vivement-2027-compte-rendu-psg-coupe-de-france-milizac-2026-2027",
+    "result": "Сен-Пьер Милизак 0–6 ПСЖ"
+  },
+  {
+    "id": "fixture:arsenal:2026-12-20:manchester-united",
+    "date": "2026-12-20",
+    "time_msk": "19:30",
+    "team": "Арсенал",
+    "opponent": "Манчестер Юнайтед",
+    "tournament": "АПЛ",
+    "venue": "дома",
+    "status": "завершён: Арсенал 3–2 Манчестер Юнайтед (FT)",
+    "source_url": "https://arsenal.com/news/report-arsenal-3-2-manchester-united-aLYwk7K6HFnq",
+    "result": "Арсенал 3–2 Манчестер Юнайтед"
+  },
+  {
+    "id": "fixture:real_madrid:2026-12-20:deportivo",
+    "date": "2026-12-20",
+    "time_msk": "23:00",
+    "team": "Реал Мадрид",
+    "opponent": "Депортиво",
+    "tournament": "Ла Лига, тур 17",
+    "venue": "в гостях",
+    "status": "завершён: Депортиво 0–3 Реал Мадрид (FT)",
+    "source_url": "https://realmadrid.com/en-US/news/football/first-team/reports/cronica-deportivo-rm-j17-liga-20-12-2026",
+    "result": "Депортиво 0–3 Реал Мадрид"
+  },
+  {
+    "id": "fixture:galatasaray:2026-12-23:mus-spor",
+    "date": "2026-12-23",
+    "time_msk": "20:30",
+    "team": "Галатасарай",
+    "opponent": "Мушспор",
+    "tournament": "Кубок Турции, 5-й отборочный раунд",
+    "venue": "дома",
+    "status": "завершён: Галатасарай 7–0 Мушспор (FT)",
+    "source_url": "https://www.aa.com.tr/tr/spor/galatasaray-mussporu-farkli-yendi/4169158",
+    "result": "Галатасарай 7–0 Мушспор"
+  },
+  {
+    "id": "fixture:arsenal:2026-12-27:crystal-palace",
+    "date": "2026-12-27",
+    "time_msk": "22:00",
+    "team": "Арсенал",
+    "opponent": "Кристал Пэлас",
+    "tournament": "АПЛ",
+    "venue": "в гостях",
+    "status": "завершён: Кристал Пэлас 1–1 Арсенал (FT)",
+    "source_url": "https://arsenal.com/news/report-crystal-palace-1-1-arsenal-a3D7r6S8TwFL",
+    "result": "Кристал Пэлас 1–1 Арсенал"
+  },
+  {
+    "id": "fixture:arsenal:2026-12-30:fulham",
+    "date": "2026-12-30",
+    "time_msk": "22:30",
+    "team": "Арсенал",
+    "opponent": "Фулхэм",
+    "tournament": "АПЛ",
+    "venue": "в гостях",
+    "status": "назначен (19:30 UK = 22:30 МСК, arsenal.com)",
+    "source_url": "https://www.arsenal.com/news/premier-league-festive-fixture-details-confirmed-atjUt4t54LGl"
+  },
+  {
+    "id": "fixture:arsenal:2027-01-02:ipswich-town",
+    "date": "2027-01-02",
+    "time_msk": "18:00",
+    "team": "Арсенал",
+    "opponent": "Ипсвич Таун",
+    "tournament": "АПЛ",
+    "venue": "дома",
+    "status": "назначен (15:00 UK = 18:00 МСК, arsenal.com)",
+    "source_url": "https://www.arsenal.com/news/premier-league-matches-in-january-confirmed-aeXLo3r79Ycr"
+  },
+  {
+    "id": "fixture:barcelona:2027-01-02:espanyol",
+    "date": "2027-01-02",
+    "time_msk": "23:00",
+    "team": "Барселона",
+    "opponent": "Эспаньол",
+    "tournament": "Ла Лига, тур 18",
+    "venue": "в гостях",
+    "status": "назначен (21:00 CET = 23:00 МСК, fcbarcelona.com)",
+    "source_url": "https://www.fcbarcelona.com/en/club/club-schedule"
+  },
+  {
+    "id": "fixture:real_madrid:2027-01-03:getafe",
+    "date": "2027-01-03",
+    "time_msk": "18:15",
+    "team": "Реал Мадрид",
+    "opponent": "Хетафе",
+    "tournament": "Ла Лига, тур 18",
+    "venue": "дома",
+    "status": "назначен (16:15 CET = 18:15 МСК, realmadrid.com)",
+    "source_url": "https://realmadrid.com/en-US/football/games/tickets/real-madrid-getafe-03-01-2027"
+  },
+  {
+    "id": "fixture:psg:2027-01-03:lens",
+    "date": "2027-01-03",
+    "time_msk": "22:45",
+    "team": "ПСЖ",
+    "opponent": "Ланс",
+    "tournament": "Ligue 1, тур 15",
+    "venue": "в гостях",
+    "status": "назначен (20:45 CET = 22:45 МСК, psg.fr)",
+    "source_url": "https://www.psg.fr/en/mens-football/fixtures/season/2026-27"
+  },
+  {
+    "id": "fixture:galatasaray:2027-01-04:konyaspor",
+    "date": "2027-01-04",
+    "time_msk": "20:30",
+    "team": "Галатасарай",
+    "opponent": "Конияспор",
+    "tournament": "Суперкубок Турции, 1/2 финала",
+    "venue": "нейтральное поле",
+    "status": "назначен (20:30 TRT = 20:30 МСК, galatasaray.org)",
+    "source_url": "https://www.galatasaray.org/haber/futbol/super-kupa-yari-final-maci-biletleri-satisa-cikti/61728"
+  },
+  {
+    "id": "fixture:arsenal:2027-01-05:brentford",
+    "date": "2027-01-05",
+    "time_msk": "22:15",
+    "team": "Арсенал",
+    "opponent": "Брентфорд",
+    "tournament": "АПЛ",
+    "venue": "дома",
+    "status": "назначен (19:15 UK = 22:15 МСК, arsenal.com)",
+    "source_url": "https://www.arsenal.com/news/premier-league-matches-in-january-confirmed-aeXLo3r79Ycr"
+  },
+  {
+    "id": "fixture:real_madrid:2027-01-06:europa",
+    "date": "2027-01-06",
+    "time_msk": "23:00",
+    "team": "Реал Мадрид",
+    "opponent": "Европа",
+    "tournament": "Кубок Испании, 1/8 финала",
+    "venue": "в гостях",
+    "status": "назначен (21:00 CET = 23:00 МСК, realmadrid.com)",
+    "source_url": "https://realmadrid.com/es-ES/futbol/calendario"
+  },
+  {
+    "id": "fixture:barcelona:2027-01-07:sporting-gijon",
+    "date": "2027-01-07",
+    "time_msk": "23:00",
+    "team": "Барселона",
+    "opponent": "Спортинг Хихон",
+    "tournament": "Кубок Испании, 1/8 финала",
+    "venue": "в гостях",
+    "status": "назначен (21:00 CET = 23:00 МСК, fcbarcelona.com)",
+    "source_url": "https://www.fcbarcelona.com/en/club/club-schedule"
+  },
+  {
+    "id": "fixture:arsenal:2027-01-08:bradford-city",
+    "date": "2027-01-08",
+    "time_msk": "22:45",
+    "team": "Арсенал",
+    "opponent": "Брэдфорд Сити",
+    "tournament": "Кубок Англии, 3-й раунд",
+    "venue": "в гостях",
+    "status": "назначен (19:45 UK = 22:45 МСК, arsenal.com)",
+    "source_url": "https://arsenal.com/ticket-information/ticket-information-bradford-city-v-arsenal-a34x30R74EMh"
+  },
+  {
+    "id": "fixture:psg:2027-01-09:concarneau",
+    "date": "2027-01-09",
+    "time_msk": "23:00",
+    "team": "ПСЖ",
+    "opponent": "Конкарно",
+    "tournament": "Кубок Франции, 1/16 финала",
+    "venue": "в гостях",
+    "status": "назначен (21:00 CET = 23:00 МСК, psg.fr)",
+    "source_url": "https://www.psg.fr/en/content/us-concarneau-v-paris-saint-germain-set-for-9th-january-at-2100-cet-coupe-de-france-20262027"
+  },
+  {
+    "id": "fixture:real_madrid:2027-01-09:levante",
+    "date": "2027-01-09",
+    "time_msk": "23:00",
+    "team": "Реал Мадрид",
+    "opponent": "Леванте",
+    "tournament": "Ла Лига, тур 19",
+    "venue": "дома",
+    "status": "назначен (21:00 CET = 23:00 МСК, realmadrid.com)",
+    "source_url": "https://realmadrid.com/es-ES/futbol/calendario"
+  },
+  {
+    "id": "fixture:barcelona:2027-01-10:osasuna",
+    "date": "2027-01-10",
+    "time_msk": "23:00",
+    "team": "Барселона",
+    "opponent": "Осасуна",
+    "tournament": "Ла Лига, тур 19",
+    "venue": "в гостях",
+    "status": "назначен (21:00 CET = 23:00 МСК, fcbarcelona.com)",
+    "source_url": "https://www.fcbarcelona.com/en/club/club-schedule"
+  },
+  {
+    "id": "fixture:galatasaray:2027-01-12:gaziantep-fk",
+    "date": "2027-01-12",
+    "time_msk": "20:30",
+    "team": "Галатасарай",
+    "opponent": "Газиантеп FK",
+    "tournament": "Кубок Турции, 1/8 финала",
+    "venue": "в гостях",
+    "status": "назначен (20:30 TRT = 20:30 МСК, TFF)",
+    "source_url": "https://www.tff.org/Default.aspx?pageID=29&macId=376953"
+  },
+  {
+    "id": "fixture:galatasaray:2027-01-15:gaziantep-fk",
+    "date": "2027-01-15",
+    "time_msk": "20:00",
+    "team": "Галатасарай",
+    "opponent": "Газиантеп FK",
+    "tournament": "Суперлига Турции, тур 17",
+    "venue": "в гостях",
+    "status": "назначен (20:00 TRT = 20:00 МСК, TFF)",
+    "source_url": "https://www.tff.org/Default.aspx?pageID=198&hafta=17"
+  },
+  {
+    "id": "fixture:arsenal:2027-01-16:hull-city",
+    "date": "2027-01-16",
+    "time_msk": "18:00",
+    "team": "Арсенал",
+    "opponent": "Халл Сити",
+    "tournament": "АПЛ",
+    "venue": "в гостях",
+    "status": "назначен (15:00 UK = 18:00 МСК, arsenal.com)",
+    "source_url": "https://www.arsenal.com/news/premier-league-matches-in-january-confirmed-aeXLo3r79Ycr"
+  },
+  {
+    "id": "fixture:psg:2027-01-16:angers",
+    "date": "2027-01-16",
+    "time_msk": "19:15",
+    "team": "ПСЖ",
+    "opponent": "Анже",
+    "tournament": "Ligue 1, тур 16",
+    "venue": "в гостях",
+    "status": "назначен (17:15 CET = 19:15 МСК, psg.fr)",
+    "source_url": "https://www.psg.fr/en/mens-football/fixtures/season/2026-27"
+  },
+  {
+    "id": "fixture:barcelona:2027-01-17:elche",
+    "date": "2027-01-17",
+    "time_msk": "",
+    "team": "Барселона",
+    "opponent": "Эльче",
+    "tournament": "Ла Лига, тур 20",
+    "venue": "дома",
+    "status": "назначен (время unknown, fcbarcelona.com)",
+    "source_url": "https://www.laliga.com/en-ES/clubs/fc-barcelona/next-matches"
+  },
+  {
+    "id": "fixture:real_madrid:2027-01-17:malaga",
+    "date": "2027-01-17",
+    "time_msk": "",
+    "team": "Реал Мадрид",
+    "opponent": "Малага",
+    "tournament": "Ла Лига, тур 20",
+    "venue": "в гостях",
+    "status": "назначен (время unknown, realmadrid.com)",
+    "source_url": "https://realmadrid.com/en/football/schedule-results?season=2026-2027"
+  },
+  {
+    "id": "fixture:galatasaray:2027-01-19:feyenoord",
+    "date": "2027-01-19",
+    "time_msk": "20:45",
+    "team": "Галатасарай",
+    "opponent": "Фейеноорд",
+    "tournament": "Лига чемпионов, тур 7",
+    "venue": "дома",
+    "status": "назначен (20:45 TRT = 20:45 МСК, galatasaray.org)",
+    "source_url": "https://galatasaray.org/haber/futbol/sampiyonlar-ligi/galatasarayin-sampiyonlar-ligi-rakipleri-belli-oldu/60827"
+  },
+  {
+    "id": "fixture:real_madrid:2027-01-19:lask",
+    "date": "2027-01-19",
+    "time_msk": "23:00",
+    "team": "Реал Мадрид",
+    "opponent": "ЛАСК",
+    "tournament": "Лига чемпионов, тур 7",
+    "venue": "дома",
+    "status": "назначен (21:00 CET = 23:00 МСК, realmadrid.com)",
+    "source_url": "https://realmadrid.com/en-US/news/football/first-team/latest-news/calendarios-del-real-madrid-en-la-primera-fase-de-la-champions-2026-27-29-08-2026"
+  },
+  {
+    "id": "fixture:arsenal:2027-01-20:real-betis",
+    "date": "2027-01-20",
+    "time_msk": "23:00",
+    "team": "Арсенал",
+    "opponent": "Реал Бетис",
+    "tournament": "Лига чемпионов, тур 7",
+    "venue": "в гостях",
+    "status": "назначен (20:00 UK = 23:00 МСК, arsenal.com)",
+    "source_url": "https://arsenal.com/ticket-information/ticket-information-real-betis-v-arsenal-aeAJu1Y3MEKC"
+  },
+  {
+    "id": "fixture:barcelona:2027-01-20:sporting-lisbon",
+    "date": "2027-01-20",
+    "time_msk": "23:00",
+    "team": "Барселона",
+    "opponent": "Спортинг Лиссабон",
+    "tournament": "Лига чемпионов, тур 7",
+    "venue": "в гостях",
+    "status": "назначен (21:00 CET = 23:00 МСК, fcbarcelona.com)",
+    "source_url": "https://www.fcbarcelona.com/en/news/4568631/dates-and-times-for-uefa-cl-league-phase-fixtures-confirmed"
+  },
+  {
+    "id": "fixture:psg:2027-01-20:como",
+    "date": "2027-01-20",
+    "time_msk": "23:00",
+    "team": "ПСЖ",
+    "opponent": "Комо",
+    "tournament": "Лига чемпионов, тур 7",
+    "venue": "в гостях",
+    "status": "назначен (21:00 CET = 23:00 МСК, psg.fr)",
+    "source_url": "https://www.psg.fr/en/mens-football/fixtures/season/2026-27"
+  },
+  {
+    "id": "fixture:galatasaray:2027-01-23:corum-fk",
+    "date": "2027-01-23",
+    "time_msk": "16:00",
+    "team": "Галатасарай",
+    "opponent": "Чорум FK",
+    "tournament": "Суперлига Турции, тур 18",
+    "venue": "в гостях",
+    "status": "назначен (16:00 TRT = 16:00 МСК, TFF)",
+    "source_url": "https://www.tff.org/Default.aspx?pageID=198&hafta=18"
+  },
+  {
+    "id": "fixture:arsenal:2027-01-23:newcastle",
+    "date": "2027-01-23",
+    "time_msk": "20:30",
+    "team": "Арсенал",
+    "opponent": "Ньюкасл",
+    "tournament": "АПЛ",
+    "venue": "дома",
+    "status": "назначен (17:30 UK = 20:30 МСК, arsenal.com)",
+    "source_url": "https://www.arsenal.com/news/premier-league-matches-in-january-confirmed-aeXLo3r79Ycr"
+  },
+  {
+    "id": "fixture:psg:2027-01-23:auxerre",
+    "date": "2027-01-23",
+    "time_msk": "22:45",
+    "team": "ПСЖ",
+    "opponent": "Осер",
+    "tournament": "Ligue 1, тур 17",
+    "venue": "дома",
+    "status": "назначен (20:45 CET = 22:45 МСК, psg.fr)",
+    "source_url": "https://www.psg.fr/en/mens-football/fixtures/season/2026-27"
+  },
+  {
+    "id": "fixture:barcelona:2027-01-24:alaves",
+    "date": "2027-01-24",
+    "time_msk": "",
+    "team": "Барселона",
+    "opponent": "Алавес",
+    "tournament": "Ла Лига, тур 21",
+    "venue": "в гостях",
+    "status": "назначен (время unknown, fcbarcelona.com)",
+    "source_url": "https://www.laliga.com/en-ES/clubs/fc-barcelona/next-matches"
+  },
+  {
+    "id": "fixture:real_madrid:2027-01-24:real-betis",
+    "date": "2027-01-24",
+    "time_msk": "",
+    "team": "Реал Мадрид",
+    "opponent": "Реал Бетис",
+    "tournament": "Ла Лига, тур 21",
+    "venue": "дома",
+    "status": "назначен (время unknown, realmadrid.com)",
+    "source_url": "https://realmadrid.com/en-US/football/games/tickets/real-madrid-real-betis-24-01-2027"
+  },
+  {
+    "id": "fixture:arsenal:2027-01-27:sabah",
+    "date": "2027-01-27",
+    "time_msk": "23:00",
+    "team": "Арсенал",
+    "opponent": "Сабах",
+    "tournament": "Лига чемпионов, тур 8",
+    "venue": "дома",
+    "status": "назначен (20:00 UK = 23:00 МСК, arsenal.com)",
+    "source_url": "https://help.arsenal.com/support/solutions/articles/101000593887-champions-league-group-phase"
+  },
+  {
+    "id": "fixture:barcelona:2027-01-27:como",
+    "date": "2027-01-27",
+    "time_msk": "23:00",
+    "team": "Барселона",
+    "opponent": "Комо",
+    "tournament": "Лига чемпионов, тур 8",
+    "venue": "дома",
+    "status": "назначен (21:00 CET = 23:00 МСК, fcbarcelona.com)",
+    "source_url": "https://www.fcbarcelona.com/en/news/4568631/dates-and-times-for-uefa-cl-league-phase-fixtures-confirmed"
+  },
+  {
+    "id": "fixture:psg:2027-01-27:galatasaray",
+    "date": "2027-01-27",
+    "time_msk": "23:00",
+    "team": "ПСЖ",
+    "opponent": "Галатасарай",
+    "tournament": "Лига чемпионов, тур 8",
+    "venue": "дома",
+    "status": "назначен (21:00 CET = 23:00 МСК, psg.fr)",
+    "source_url": "https://www.psg.fr/en/mens-football/fixtures/season/2026-27"
+  },
+  {
+    "id": "fixture:real_madrid:2027-01-27:shakhtar-donetsk",
+    "date": "2027-01-27",
+    "time_msk": "23:00",
+    "team": "Реал Мадрид",
+    "opponent": "Шахтёр Донецк",
+    "tournament": "Лига чемпионов, тур 8",
+    "venue": "в гостях",
+    "status": "назначен (21:00 CET = 23:00 МСК, realmadrid.com)",
+    "source_url": "https://realmadrid.com/en-US/news/football/first-team/latest-news/calendarios-del-real-madrid-en-la-primera-fase-de-la-champions-2026-27-29-08-2026"
+  },
+  {
+    "id": "fixture:psg:2027-01-30:monaco",
+    "date": "2027-01-30",
+    "time_msk": "19:15",
+    "team": "ПСЖ",
+    "opponent": "Монако",
+    "tournament": "Ligue 1, тур 18",
+    "venue": "в гостях",
+    "status": "назначен (17:15 CET = 19:15 МСК, psg.fr)",
+    "source_url": "https://www.psg.fr/en/mens-football/fixtures/season/2026-27"
+  },
+  {
+    "id": "fixture:galatasaray:2027-01-31:erzurumspor-fk",
+    "date": "2027-01-31",
+    "time_msk": "19:00",
+    "team": "Галатасарай",
+    "opponent": "Эрзурумспор FK",
+    "tournament": "Суперлига Турции, тур 19",
+    "venue": "дома",
+    "status": "назначен (19:00 TRT = 19:00 МСК, TFF)",
+    "source_url": "https://www.tff.org/Default.aspx?pageId=29&macId=317954"
+  },
+  {
+    "id": "fixture:arsenal:2027-01-31:manchester-city",
+    "date": "2027-01-31",
+    "time_msk": "19:30",
+    "team": "Арсенал",
+    "opponent": "Манчестер Сити",
+    "tournament": "АПЛ",
+    "venue": "в гостях",
+    "status": "назначен (16:30 UK = 19:30 МСК, arsenal.com)",
+    "source_url": "https://www.arsenal.com/news/premier-league-matches-in-january-confirmed-aeXLo3r79Ycr"
+  },
+  {
+    "id": "fixture:barcelona:2027-01-31:valencia",
+    "date": "2027-01-31",
+    "time_msk": "",
+    "team": "Барселона",
+    "opponent": "Валенсия",
+    "tournament": "Ла Лига, тур 22",
+    "venue": "дома",
+    "status": "назначен (время unknown, fcbarcelona.com)",
+    "source_url": "https://www.laliga.com/en-ES/clubs/fc-barcelona/next-matches"
+  },
+  {
+    "id": "fixture:real_madrid:2027-01-31:rayo-vallecano",
+    "date": "2027-01-31",
+    "time_msk": "",
+    "team": "Реал Мадрид",
+    "opponent": "Райо Вальекано",
+    "tournament": "Ла Лига, тур 22",
+    "venue": "в гостях",
+    "status": "назначен (время unknown, realmadrid.com)",
+    "source_url": "https://realmadrid.com/en/football/schedule-results?season=2026-2027"
+  },
+  {
+    "id": "fixture:barcelona:2027-02-02:atletico",
+    "date": "2027-02-02",
+    "time_msk": "22:00",
+    "team": "Барселона",
+    "opponent": "Атлетико",
+    "tournament": "Суперкубок Испании, 1/2 финала",
+    "venue": "нейтральное поле",
+    "status": "назначен (20:00 CET = 22:00 МСК, fcbarcelona.com)",
+    "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4577816/spanish-super-cup-venues-dates-and-kick-off-times-confirmed"
+  },
+  {
+    "id": "fixture:real_madrid:2027-02-03:real-sociedad",
+    "date": "2027-02-03",
+    "time_msk": "22:00",
+    "team": "Реал Мадрид",
+    "opponent": "Реал Сосьедад",
+    "tournament": "Суперкубок Испании, 1/2 финала",
+    "venue": "нейтральное поле",
+    "status": "назначен (20:00 CET = 22:00 МСК, fcbarcelona.com/RFEF)",
+    "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4577816/spanish-super-cup-venues-dates-and-kick-off-times-confirmed"
+  },
+  {
+    "id": "fixture:rostov:2027-02-27:cska",
+    "date": "2027-02-27",
+    "time_msk": "15:15",
+    "team": "Ростов",
+    "opponent": "ЦСКА",
+    "tournament": "РПЛ, тур 18",
+    "venue": "дома",
+    "status": "назначен (15:15 МСК, premierliga.ru)",
+    "source_url": "https://premierliga.ru/news/34257/"
+  },
+  {
+    "id": "fixture:spain:2027-03-25:france",
+    "date": "2027-03-25",
+    "time_msk": "22:45",
+    "team": "Испания",
+    "opponent": "Франция",
+    "tournament": "Лига наций УЕФА, 1/4 финала, первый матч",
+    "venue": "дома",
+    "status": "назначен (20:45 CET = 22:45 МСК, RFEF)",
+    "source_url": "https://tickets.rfef.es/evento/espana-francia-uefa-nations-league-sam-2027-03-25/"
+  },
+  {
+    "id": "fixture:france:2027-03-28:spain",
+    "date": "2027-03-28",
+    "time_msk": "22:45",
+    "team": "Франция",
+    "opponent": "Испания",
+    "tournament": "Лига наций УЕФА, 1/4 финала, ответный матч",
+    "venue": "дома",
+    "status": "назначен (20:45 CET = 22:45 МСК, FFF)",
+    "source_url": "https://billetterie.fff.fr/fr/catalogue/match-france-espagne"
   }
 ]
