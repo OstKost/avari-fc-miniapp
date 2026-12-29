@@ -798,26 +798,26 @@
     "source_url": "https://www.psg.fr/en/mens-football/fixtures/season/2026-27"
   },
   {
-    "id": "fixture:barcelona:2027-01-17:elche",
-    "date": "2027-01-17",
-    "time_msk": "",
-    "team": "Барселона",
-    "opponent": "Эльче",
-    "tournament": "Ла Лига, тур 20",
-    "venue": "дома",
-    "status": "назначен (время unknown, fcbarcelona.com)",
-    "source_url": "https://www.laliga.com/en-ES/clubs/fc-barcelona/next-matches"
-  },
-  {
-    "id": "fixture:real_madrid:2027-01-17:malaga",
-    "date": "2027-01-17",
-    "time_msk": "",
+    "id": "fixture:real_madrid:2027-01-16:malaga",
+    "date": "2027-01-16",
+    "time_msk": "23:00",
     "team": "Реал Мадрид",
     "opponent": "Малага",
     "tournament": "Ла Лига, тур 20",
     "venue": "в гостях",
-    "status": "назначен (время unknown, realmadrid.com)",
-    "source_url": "https://realmadrid.com/en/football/schedule-results?season=2026-2027"
+    "status": "назначен (21:00 CET = 23:00 МСК, LaLiga; перенос с 17.01; возможны изменения из-за 1/4 Кубка Испании)",
+    "source_url": "https://www.laliga.com/noticias/horarios-de-la-jornada-20-de-laliga-ea-sports-2026-27"
+  },
+  {
+    "id": "fixture:barcelona:2027-01-17:elche",
+    "date": "2027-01-17",
+    "time_msk": "18:15",
+    "team": "Барселона",
+    "opponent": "Эльче",
+    "tournament": "Ла Лига, тур 20",
+    "venue": "дома",
+    "status": "назначен (16:15 CET = 18:15 МСК, LaLiga; возможны изменения из-за 1/4 Кубка Испании)",
+    "source_url": "https://www.laliga.com/noticias/horarios-de-la-jornada-20-de-laliga-ea-sports-2026-27"
   },
   {
     "id": "fixture:galatasaray:2027-01-19:feyenoord",
