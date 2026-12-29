@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCalendar, matchCalendarName, selectionCalendarName } from "../src/ics.js";
 import { isOnCalendarList } from "../src/schedule.js";
-import { teamBySheetName, TEAMS } from "../src/teams.js";
+import { teamBySheetName, TEAMS, FIRST_LINE_IDS } from "../src/teams.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "public/calendars");
@@ -24,13 +24,20 @@ export function planCalendars(matches, now = Date.now()) {
   const add = (filename, list) => {
     files.set(filename, buildCalendar(list, now));
   };
-  for (const selection of subsets(teamIds)) {
+  // Полный набор файлов для всех 20 команд не строим (2^20). Статически
+  // собираем все сочетания первой линии, всех команд и отдельные команды.
+  for (const selection of subsets(FIRST_LINE_IDS)) {
     const chosen = new Set(selection);
     const list = upcoming.filter((match) => {
       const team = teamBySheetName(match.team);
       return team ? chosen.has(team.id) : false;
     });
     add(selectionCalendarName(selection, teamIds), list);
+  }
+  add(selectionCalendarName(teamIds, teamIds), upcoming);
+  for (const id of teamIds) {
+    const list = upcoming.filter((match) => teamBySheetName(match.team)?.id === id);
+    add(selectionCalendarName([id], teamIds), list);
   }
   for (const match of matches) add(matchCalendarName(match), [match]);
   return [...files.entries()].map(([filename, content]) => ({ filename, content }));

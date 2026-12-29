@@ -743,6 +743,17 @@
     "source_url": "https://realmadrid.com/es-ES/futbol/calendario"
   },
   {
+    "id": "fixture:inter:2027-01-10:juventus",
+    "date": "2027-01-10",
+    "time_msk": "22:45",
+    "team": "Интер",
+    "opponent": "Ювентус",
+    "tournament": "Серия А, тур 19",
+    "venue": "дома",
+    "status": "назначен (20:45 CET = 22:45 МСК, inter.it/juventus.com)",
+    "source_url": "https://www.inter.it/en/matches"
+  },
+  {
     "id": "fixture:barcelona:2027-01-10:osasuna",
     "date": "2027-01-10",
     "time_msk": "23:00",
@@ -829,6 +840,17 @@
     "venue": "дома",
     "status": "назначен (20:45 TRT = 20:45 МСК, galatasaray.org)",
     "source_url": "https://galatasaray.org/haber/futbol/sampiyonlar-ligi/galatasarayin-sampiyonlar-ligi-rakipleri-belli-oldu/60827"
+  },
+  {
+    "id": "fixture:inter:2027-01-19:liverpool",
+    "date": "2027-01-19",
+    "time_msk": "23:00",
+    "team": "Интер",
+    "opponent": "Ливерпуль",
+    "tournament": "Лига чемпионов, тур 7",
+    "venue": "дома",
+    "status": "назначен (21:00 CET = 23:00 МСК, inter.it/liverpoolfc.com)",
+    "source_url": "https://www.inter.it/en/matches"
   },
   {
     "id": "fixture:real_madrid:2027-01-19:lask",
@@ -1051,6 +1073,39 @@
     "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4577816/spanish-super-cup-venues-dates-and-kick-off-times-confirmed"
   },
   {
+    "id": "fixture:fulham:2027-02-07:manchester-city",
+    "date": "2027-02-07",
+    "time_msk": "17:00",
+    "team": "Фулхэм",
+    "opponent": "Манчестер Сити",
+    "tournament": "АПЛ",
+    "venue": "дома",
+    "status": "назначен (14:00 UK = 17:00 МСК, premierleague.com)",
+    "source_url": "https://www.premierleague.com/en/matches/premier-league/2026-27"
+  },
+  {
+    "id": "fixture:arsenal:2027-02-07:liverpool",
+    "date": "2027-02-07",
+    "time_msk": "19:30",
+    "team": "Арсенал",
+    "opponent": "Ливерпуль",
+    "tournament": "АПЛ",
+    "venue": "дома",
+    "status": "назначен (16:30 UK = 19:30 МСК, premierleague.com)",
+    "source_url": "https://www.premierleague.com/en/matches/premier-league/2026-27"
+  },
+  {
+    "id": "fixture:arsenal:2027-02-20:fulham",
+    "date": "2027-02-20",
+    "time_msk": "15:30",
+    "team": "Арсенал",
+    "opponent": "Фулхэм",
+    "tournament": "АПЛ",
+    "venue": "дома",
+    "status": "назначен (12:30 UK = 15:30 МСК, premierleague.com)",
+    "source_url": "https://www.premierleague.com/en/matches/premier-league/2026-27"
+  },
+  {
     "id": "fixture:rostov:2027-02-27:cska",
     "date": "2027-02-27",
     "time_msk": "15:15",
@@ -1060,6 +1115,17 @@
     "venue": "дома",
     "status": "назначен (15:15 МСК, premierliga.ru)",
     "source_url": "https://premierliga.ru/news/34257/"
+  },
+  {
+    "id": "fixture:fulham:2027-03-20:liverpool",
+    "date": "2027-03-20",
+    "time_msk": "18:00",
+    "team": "Фулхэм",
+    "opponent": "Ливерпуль",
+    "tournament": "АПЛ",
+    "venue": "дома",
+    "status": "назначен (15:00 UK = 18:00 МСК, premierleague.com)",
+    "source_url": "https://www.premierleague.com/en/matches/premier-league/2026-27"
   },
   {
     "id": "fixture:spain:2027-03-25:france",
@@ -1082,5 +1148,16 @@
     "venue": "дома",
     "status": "назначен (20:45 CET = 22:45 МСК, FFF)",
     "source_url": "https://billetterie.fff.fr/fr/catalogue/match-france-espagne"
+  },
+  {
+    "id": "fixture:manchester-city:2027-05-08:liverpool",
+    "date": "2027-05-08",
+    "time_msk": "17:00",
+    "team": "Манчестер Сити",
+    "opponent": "Ливерпуль",
+    "tournament": "АПЛ",
+    "venue": "дома",
+    "status": "назначен (15:00 UK = 17:00 МСК, premierleague.com)",
+    "source_url": "https://www.premierleague.com/en/matches/premier-league/2026-27"
   }
 ]

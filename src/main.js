@@ -1,7 +1,7 @@
 import "./style.css";
 import manifest from "./crest-manifest.json";
 import { adminAccess, canSendData, isLiveLocked, liveOptInPayload, parseAdminParam } from "./admin.js";
-import { buildCalendar, matchCalendarName, saveCalendarFile, selectionCalendarName } from "./ics.js";
+import { buildCalendar, matchCalendarName, saveCalendarFile, selectionCalendarName, staticSelectionAvailable } from "./ics.js";
 import { renderApp, shiftMonth, updateCountdowns } from "./render.js";
 import { applyFilter, compareMatches, featuredMatch, isOnCalendarList, loadSchedule, moscowParts } from "./schedule.js";
 import { loadPrefs, savePrefs, syncCloudPrefs } from "./storage.js";
@@ -123,9 +123,9 @@ function upcomingFor(matches) {
   return matches.filter((match) => isOnCalendarList(match)).sort(compareMatches);
 }
 
-function saveMatches(matches, filename) {
+function saveMatches(matches, filename, staticFile = true) {
   if (matches.length === 0) return;
-  saveCalendarFile({ filename, content: buildCalendar(matches) });
+  saveCalendarFile({ filename, content: buildCalendar(matches), staticFile });
   haptic("medium");
 }
 
@@ -153,7 +153,7 @@ function mainSpec() {
     return { text: "Открыть канал", run: () => openChannel() };
   }
   if (!state.view && state.tab === "calendar") {
-    return { text: "Скачать .ics", run: () => saveMatches(upcomingFor(applyFilter(state.matches, state.filter)), selectionCalendarName(state.filter, allTeams)) };
+    return { text: "Скачать .ics", run: () => saveMatches(upcomingFor(applyFilter(state.matches, state.filter)), selectionCalendarName(state.filter, allTeams), staticSelectionAvailable(state.filter, allTeams)) };
   }
   return null;
 }
@@ -260,7 +260,7 @@ app.addEventListener("click", (event) => {
     return;
   }
   if (action === "ics-filter") {
-    saveMatches(upcomingFor(applyFilter(state.matches, state.filter)), selectionCalendarName(state.filter, allTeams));
+    saveMatches(upcomingFor(applyFilter(state.matches, state.filter)), selectionCalendarName(state.filter, allTeams), staticSelectionAvailable(state.filter, allTeams));
     return;
   }
   if (action === "ics-team") {

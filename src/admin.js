@@ -1,5 +1,5 @@
 import { moscowParts } from "./schedule.js";
-import { teamById, teamBySheetName } from "./teams.js";
+import { teamById, teamBySheetName, FIRST_LINE_IDS } from "./teams.js";
 import { computeTier } from "./tiers.js";
 
 export const OWNER_ID = 132058094;
@@ -24,6 +24,17 @@ function trackedId(value) {
   if (!value) return null;
   if (teamById(value)) return value;
   return teamBySheetName(value)?.id ?? null;
+}
+
+export function isFirstLineSide(value) {
+  const raw = String(value ?? "").trim().toLowerCase();
+  if (raw === "real_madrid") return true;
+  const id = trackedId(value);
+  return id !== null && FIRST_LINE_IDS.includes(id);
+}
+
+export function isFirstLineMatch(match) {
+  return [match.team, match.home, match.away].some(isFirstLineSide);
 }
 
 export function trackedSides(match) {
@@ -97,7 +108,8 @@ export async function parseAdminParam(raw) {
     const data = JSON.parse(await textFromBytes(base64UrlToBytes(raw)));
     const matches = normalizeMatches(data);
     if (!matches) return { ok: false };
-    return { ok: true, matches };
+    // Live — только по матчам первой линии; вторая линия в выбор live не попадает.
+    return { ok: true, matches: matches.filter(isFirstLineMatch) };
   } catch {
     return { ok: false };
   }

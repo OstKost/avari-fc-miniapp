@@ -7,6 +7,23 @@ export const TEAMS = [
   { id: "psg", name: "ПСЖ", aliases: ["ПСЖ"], color: "#004170" },
   { id: "spain", name: "сборная Испании", aliases: ["Испания", "сборная Испании"], color: "#C60B1E" },
   { id: "france", name: "сборная Франции", aliases: ["Франция", "сборная Франции"], color: "#002395" },
+  // Вторая линия: только календарь, без live и итоговых постов
+  { id: "england", name: "сборная Англии", aliases: ["Англия", "сборная Англии"], color: "#1A2744", crest: "england" },
+  { id: "brazil", name: "сборная Бразилии", aliases: ["Бразилия", "сборная Бразилии"], color: "#009C3B" },
+  { id: "germany", name: "сборная Германии", aliases: ["Германия", "сборная Германии"], color: "#000000" },
+  { id: "atletico", name: "Атлетико Мадрид", aliases: ["Атлетико", "Атлетико Мадрид"], color: "#CB3524", crest: "atletico" },
+  { id: "liverpool", name: "Ливерпуль", aliases: ["Ливерпуль"], color: "#C8102E" },
+  { id: "manchester_city", name: "Манчестер Сити", aliases: ["Манчестер Сити", "Ман Сити"], color: "#6CABDD", crest: "man-city" },
+  { id: "fulham", name: "Фулхэм", aliases: ["Фулхэм"], color: "#000000" },
+  { id: "inter", name: "Интер", aliases: ["Интер", "Интер Милан"], color: "#0068A8" },
+  { id: "milan", name: "Милан", aliases: ["Милан"], color: "#FB090B" },
+  { id: "juventus", name: "Ювентус", aliases: ["Ювентус"], color: "#000000" },
+  { id: "bayern", name: "Бавария", aliases: ["Бавария", "Бавария Мюнхен"], color: "#DC052D" },
+  { id: "dortmund", name: "Боруссия Дортмунд", aliases: ["Боруссия Дортмунд", "Боруссия"], color: "#FDE100", crest: "dortmund" },
+];
+
+export const FIRST_LINE_IDS = [
+  "arsenal", "barcelona", "real", "galatasaray", "rostov", "psg", "spain", "france",
 ];
 
 const OPPONENT_CRESTS = {
@@ -124,7 +141,7 @@ export function sideMeta(name, manifest) {
       name: team.name,
       color: team.color,
       ink: inkFor(team.color),
-      file: manifest[team.id]?.file ?? null,
+      file: manifest[team.crest ?? team.id]?.file ?? null,
       tracked: true,
       id: team.id,
     };

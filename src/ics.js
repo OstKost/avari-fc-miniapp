@@ -1,4 +1,4 @@
-import { displayTeamName } from "./teams.js";
+import { displayTeamName, FIRST_LINE_IDS } from "./teams.js";
 import { formatFullDate } from "./format.js";
 
 const CHANNEL = "https://t.me/AvariFC";
@@ -144,6 +144,17 @@ export function selectionCalendarName(teamIds, allIds) {
   return `avari-fc-${selected.join("+")}.ics`;
 }
 
+// Статические файлы есть для всех команд, отдельных команд и любых сочетаний
+// первой линии; остальные сочетания собираются в браузере.
+export function staticSelectionAvailable(teamIds, allIds) {
+  const selected = [...new Set(teamIds)].sort();
+  const all = [...new Set(allIds)].sort();
+  if (selected.length === 0) return false;
+  if (selected.length === all.length && all.every((id, index) => id === selected[index])) return true;
+  if (selected.length === 1) return true;
+  return selected.every((id) => FIRST_LINE_IDS.includes(id));
+}
+
 export function calendarPath(filename) {
   const base = import.meta.env?.BASE_URL || "/";
   const prefix = base.endsWith("/") ? base : `${base}/`;
@@ -180,10 +191,10 @@ export function downloadText(filename, content) {
   anchorDownload(URL.createObjectURL(blob), filename, true);
 }
 
-export function saveCalendarFile({ filename, content }) {
+export function saveCalendarFile({ filename, content, staticFile = true }) {
   const tg = typeof window !== "undefined" ? window.Telegram?.WebApp : null;
   const url = absoluteCalendarUrl(filename);
-  const https = typeof url === "string" && url.startsWith("https://");
+  const https = staticFile && typeof url === "string" && url.startsWith("https://");
   if (https && tg && typeof tg.downloadFile === "function" && versionAtLeast(tg, "8.0")) {
     try {
       tg.downloadFile({ url, file_name: filename });

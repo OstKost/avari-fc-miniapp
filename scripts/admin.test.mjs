@@ -45,6 +45,47 @@ test("admin param decodes the bot JSON, including Cyrillic names", async () => {
   assert.equal(parsed.matches[0].kickoff, Date.parse(SAMPLE.matches[0].kickoff));
 });
 
+test("admin live payload keeps only first-line matches", async () => {
+  const parsed = await parseAdminParam(b64url(Buffer.from(JSON.stringify({
+    v: 1,
+    matches: [
+      SAMPLE.matches[0],
+      {
+        id: "fixture:inter:2027-01-10:juventus",
+        team: "Интер",
+        home: "Интер",
+        away: "Ювентус",
+        comp: "Серия А",
+        kickoff: "2027-01-10T22:45:00+03:00",
+        live: false,
+      },
+      {
+        id: "fixture:england:2027-03-25:france",
+        team: "Англия",
+        home: "Англия",
+        away: "Франция",
+        comp: "Лига наций",
+        kickoff: "2027-03-25T22:45:00+03:00",
+        live: false,
+      },
+      {
+        id: "fixture:england:2027-06-01:brazil",
+        team: "Англия",
+        home: "Англия",
+        away: "Бразилия",
+        comp: "Товарищеский матч",
+        kickoff: "2027-06-01T21:00:00+03:00",
+        live: false,
+      },
+    ],
+  }), "utf8")));
+  assert.equal(parsed.ok, true);
+  assert.deepEqual(parsed.matches.map((match) => match.id), [
+    SAMPLE.matches[0].id,
+    "fixture:england:2027-03-25:france",
+  ]);
+});
+
 test("admin param accepts gzip when the plain URL would be too long", async () => {
   const parsed = await parseAdminParam(b64url(gzipSync(Buffer.from(JSON.stringify(SAMPLE), "utf8"))));
   assert.equal(parsed.ok, true);
