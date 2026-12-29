@@ -232,5 +232,53 @@
     "file": "aek.svg",
     "page": "https://en.wikipedia.org/wiki/AEK_Athens_F.C.",
     "filePage": "https://en.wikipedia.org/wiki/File:AEK_Athens_FC_logo.svg"
+  },
+  "brazil": {
+    "name": "Бразилия",
+    "file": "brazil.svg",
+    "page": "https://en.wikipedia.org/wiki/Brazil_national_football_team",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Confedera%C3%A7%C3%A3o_Brasileira_de_Futebol_logo_(2020).svg"
+  },
+  "germany": {
+    "name": "Германия",
+    "file": "germany.svg",
+    "page": "https://en.wikipedia.org/wiki/Germany_national_football_team",
+    "filePage": "https://en.wikipedia.org/wiki/File:DFBEagle.svg"
+  },
+  "liverpool": {
+    "name": "Ливерпуль",
+    "file": "liverpool.svg",
+    "page": "https://en.wikipedia.org/wiki/Liverpool_F.C.",
+    "filePage": "https://en.wikipedia.org/wiki/File:Liverpool_FC.svg"
+  },
+  "fulham": {
+    "name": "Фулхэм",
+    "file": "fulham.svg",
+    "page": "https://en.wikipedia.org/wiki/Fulham_F.C.",
+    "filePage": "https://en.wikipedia.org/wiki/File:Fulham_FC_(shield).svg"
+  },
+  "inter": {
+    "name": "Интер",
+    "file": "inter.svg",
+    "page": "https://en.wikipedia.org/wiki/Inter_Milan",
+    "filePage": "https://commons.wikimedia.org/wiki/File:FC_Internazionale_Milano_2021.svg"
+  },
+  "milan": {
+    "name": "Милан",
+    "file": "milan.svg",
+    "page": "https://en.wikipedia.org/wiki/AC_Milan",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Logo_of_AC_Milan.svg"
+  },
+  "juventus": {
+    "name": "Ювентус",
+    "file": "juventus.svg",
+    "page": "https://en.wikipedia.org/wiki/Juventus_FC",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Juventus_FC_-_logo_black_(Italy,_2020).svg"
+  },
+  "bayern": {
+    "name": "Бавария",
+    "file": "bayern.svg",
+    "page": "https://en.wikipedia.org/wiki/FC_Bayern_Munich",
+    "filePage": "https://commons.wikimedia.org/wiki/File:FC_Bayern_M%C3%BCnchen_logo_(2024).svg"
   }
 }
