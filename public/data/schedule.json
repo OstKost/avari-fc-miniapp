@@ -1095,6 +1095,17 @@
     "source_url": "https://www.premierleague.com/en/matches/premier-league/2026-27"
   },
   {
+    "id": "fixture:arsenal:2027-02-11:ipswich-town",
+    "date": "2027-02-11",
+    "time_msk": "23:00",
+    "team": "Арсенал",
+    "opponent": "Ипсвич Таун",
+    "tournament": "АПЛ",
+    "venue": "в гостях",
+    "status": "назначен (20:00 UK = 23:00 МСК, arsenal.com; возможны изменения)",
+    "source_url": "https://www.arsenal.com/news/february-premier-league-fixtures-confirmed-alevp6m1ypfl"
+  },
+  {
     "id": "fixture:arsenal:2027-02-20:fulham",
     "date": "2027-02-20",
     "time_msk": "15:30",
@@ -1117,6 +1128,61 @@
     "source_url": "https://premierliga.ru/news/34257/"
   },
   {
+    "id": "fixture:arsenal:2027-02-28:manchester-united",
+    "date": "2027-02-28",
+    "time_msk": "19:30",
+    "team": "Арсенал",
+    "opponent": "Манчестер Юнайтед",
+    "tournament": "АПЛ",
+    "venue": "в гостях",
+    "status": "назначен (16:30 UK = 19:30 МСК, arsenal.com)",
+    "source_url": "https://www.arsenal.com/news/february-premier-league-fixtures-confirmed-alevp6m1ypfl"
+  },
+  {
+    "id": "fixture:rostov:2027-03-04:orenburg",
+    "date": "2027-03-04",
+    "time_msk": "17:30",
+    "team": "Ростов",
+    "opponent": "Оренбург",
+    "tournament": "Кубок России, Путь РПЛ, 1/8 финала, первый матч",
+    "venue": "в гостях",
+    "status": "назначен (17:30 МСК, РФС)",
+    "source_url": "https://rfs.ru/news/225724"
+  },
+  {
+    "id": "fixture:rostov:2027-03-08:baltika",
+    "date": "2027-03-08",
+    "time_msk": "19:00",
+    "team": "Ростов",
+    "opponent": "Балтика",
+    "tournament": "РПЛ, тур 19",
+    "venue": "дома",
+    "status": "назначен (19:00 МСК, fc-rostov.ru)",
+    "source_url": "https://fc-rostov.ru/matches/table"
+  },
+  {
+    "id": "fixture:rostov:2027-03-13:rubin",
+    "date": "2027-03-13",
+    "time_msk": "17:30",
+    "team": "Ростов",
+    "opponent": "Рубин",
+    "tournament": "РПЛ, тур 20",
+    "venue": "в гостях",
+    "status": "назначен (17:30 МСК, fc-rostov.ru)",
+    "source_url": "https://fc-rostov.ru/matches/table"
+  },
+  {
+    "id": "fixture:rostov:2027-03-17:orenburg",
+    "date": "2027-03-17",
+    "time_msk": "20:45",
+    "team": "Ростов",
+    "opponent": "Оренбург",
+    "tournament": "Кубок России, Путь РПЛ, 1/8 финала, ответный матч",
+    "venue": "дома",
+    "status": "назначен (20:45 МСК, РФС)",
+    "source_url": "https://rfs.ru/news/225724"
+  },
+  {
     "id": "fixture:fulham:2027-03-20:liverpool",
     "date": "2027-03-20",
     "time_msk": "18:00",
@@ -1126,6 +1192,17 @@
     "venue": "дома",
     "status": "назначен (15:00 UK = 18:00 МСК, premierleague.com)",
     "source_url": "https://www.premierleague.com/en/matches/premier-league/2026-27"
+  },
+  {
+    "id": "fixture:rostov:2027-03-20:rodina",
+    "date": "2027-03-20",
+    "time_msk": "19:45",
+    "team": "Ростов",
+    "opponent": "Родина",
+    "tournament": "РПЛ, тур 21",
+    "venue": "дома",
+    "status": "назначен (19:45 МСК, fc-rostov.ru)",
+    "source_url": "https://fc-rostov.ru/matches/table"
   },
   {
     "id": "fixture:spain:2027-03-25:france",
@@ -1148,6 +1225,39 @@
     "venue": "дома",
     "status": "назначен (20:45 CET = 22:45 МСК, FFF)",
     "source_url": "https://billetterie.fff.fr/fr/catalogue/match-france-espagne"
+  },
+  {
+    "id": "fixture:rostov:2027-04-04:zenit",
+    "date": "2027-04-04",
+    "time_msk": "",
+    "team": "Ростов",
+    "opponent": "Зенит",
+    "tournament": "РПЛ",
+    "venue": "дома",
+    "status": "назначен (время unknown, fc-rostov.ru)",
+    "source_url": "https://fc-rostov.ru/matches/table"
+  },
+  {
+    "id": "fixture:rostov:2027-04-11:krylia-sovetov",
+    "date": "2027-04-11",
+    "time_msk": "",
+    "team": "Ростов",
+    "opponent": "Крылья Советов",
+    "tournament": "РПЛ",
+    "venue": "в гостях",
+    "status": "назначен (время unknown, fc-rostov.ru)",
+    "source_url": "https://fc-rostov.ru/matches/table"
+  },
+  {
+    "id": "fixture:rostov:2027-04-18:akhmat",
+    "date": "2027-04-18",
+    "time_msk": "",
+    "team": "Ростов",
+    "opponent": "Ахмат",
+    "tournament": "РПЛ",
+    "venue": "дома",
+    "status": "назначен (время unknown, fc-rostov.ru)",
+    "source_url": "https://fc-rostov.ru/matches/table"
   },
   {
     "id": "fixture:manchester-city:2027-05-08:liverpool",
