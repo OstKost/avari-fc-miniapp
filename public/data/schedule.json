@@ -618,8 +618,9 @@
     "opponent": "Фулхэм",
     "tournament": "АПЛ",
     "venue": "в гостях",
-    "status": "назначен (19:30 UK = 22:30 МСК, arsenal.com)",
-    "source_url": "https://www.arsenal.com/news/premier-league-festive-fixture-details-confirmed-atjUt4t54LGl"
+    "status": "завершён: Фулхэм 1–2 Арсенал (FT)",
+    "source_url": "https://www.arsenal.com/news/premier-league-festive-fixture-details-confirmed-atjUt4t54LGl",
+    "result": "Фулхэм 1–2 Арсенал"
   },
   {
     "id": "fixture:arsenal:2027-01-02:ipswich-town",
